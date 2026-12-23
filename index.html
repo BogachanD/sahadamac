@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SahadaMaç — Tekirdağ Süleymanpaşa Halı Saha Rezervasyon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F8F7;
+      --surface: #FFFFFF;
+      --primary: #0F3D2E;
+      --accent: #16A34A;
+      --accent-hover: #15803D;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --danger: #DC2626;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(15, 61, 46, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--primary);
+      cursor: pointer;
+      letter-spacing: -0.02em;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+    nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .nav-btn:hover { color: var(--primary); background: #EDF2F0; }
+    .nav-btn.active { color: var(--primary); background: #E6F4EC; }
+    .auth-area { display: flex; align-items: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-dark { background: var(--primary); color: #fff; }
+    .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-danger { background: #FEE2E2; color: var(--danger); }
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; border-radius: 8px; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 24px 20px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .hero {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(15, 61, 46, 0.90), rgba(15, 61, 46, 0.72)),
+                  url('https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&w=1400&q=80') center/cover;
+      color: #fff;
+      padding: 56px 40px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow);
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.5vw, 2.7rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      max-width: 680px;
+      margin-bottom: 12px;
+    }
+    .hero p { font-size: 1.05rem; color: rgba(255,255,255,0.88); max-width: 580px; margin-bottom: 24px; }
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      background: #fff;
+      padding: 8px;
+      border-radius: 14px;
+      max-width: 640px;
+      flex-wrap: wrap;
+    }
+    .search-bar input {
+      flex: 1;
+      min-width: 180px;
+      border: none;
+      outline: none;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .section-head h2 { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; color: var(--primary); }
+
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .chip {
+      padding: 7px 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .facility-list { display: flex; flex-direction: column; gap: 16px; }
+    .facility-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 240px 1fr 190px;
+      gap: 20px;
+      align-items: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .facility-card:hover { transform: translateY(-2px); border-color: #CBD5E1; }
+    .facility-img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #E2E8F0;
+      cursor: pointer;
+    }
+    .facility-title-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+    .facility-title-row h3 { font-size: 1.15rem; font-weight: 700; color: var(--primary); cursor: pointer; }
+    .badge-premium {
+      background: #FEF3C7; color: #B45309; font-size: 0.72rem; font-weight: 700;
+      padding: 3px 8px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .badge-rating {
+      background: #E6F4EC; color: var(--primary); font-weight: 700; font-size: 0.85rem;
+      padding: 3px 9px; border-radius: 8px;
+    }
+    .facility-addr { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 10px; }
+    .amenities { display: flex; flex-wrap: wrap; gap: 6px; }
+    .amenity-tag {
+      background: #F1F5F9; color: #334155; font-size: 0.76rem; font-weight: 600;
+      padding: 4px 9px; border-radius: 6px;
+    }
+    .facility-cta {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-end;
+      border-left: 1px solid var(--border);
+      padding-left: 20px;
+    }
+    .price-range { font-size: 1.15rem; font-weight: 800; color: var(--primary); }
+    .price-sub { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* Detail View */
+    .detail-grid { display: grid; grid-template-columns: 1fr 340px; gap: 24px; align-items: start; }
+    .detail-hero-img { width: 100%; height: 340px; object-fit: cover; border-radius: 16px; margin-bottom: 20px; }
+    .map-frame { width: 100%; height: 280px; border: 0; border-radius: 12px; margin-top: 12px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .stat-num { font-size: 2rem; font-weight: 800; color: var(--primary); }
+    .stat-label { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; color: var(--primary); }
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    .form-control:focus { outline: none; border-color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--text-muted); font-weight: 600; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .status-pill { padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .status-pending { background: #FEF3C7; color: #B45309; }
+    .status-confirmed { background: #DCFCE7; color: #166534; }
+    .status-cancelled { background: #FEE2E2; color: #991B1B; }
+
+    .slots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; margin: 12px 0; }
+    .slot-btn {
+      padding: 9px 6px; border: 1px solid var(--border); border-radius: 8px;
+      background: #fff; font-weight: 600; font-size: 0.84rem; cursor: pointer;
+    }
+    .slot-btn:hover { border-color: var(--accent); }
+    .slot-btn.selected { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .slot-btn:disabled { background: #F1F5F9; color: #94A3B8; cursor: not-allowed; text-decoration: line-through; }
+
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      z-index: 100; place-items: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      background: #fff; border-radius: 16px; width: 100%; max-width: 480px;
+      max-height: 90vh; overflow-y: auto; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .modal-head h3 { font-size: 1.2rem; font-weight: 800; color: var(--primary); }
+    .close-btn { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--text-muted); }
+
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; background: var(--primary); color: #fff;
+      padding: 12px 18px; border-radius: 10px; font-size: 0.9rem; font-weight: 600;
+      z-index: 200; display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+    }
+    .demo-btns { display: flex; gap: 8px; margin-top: 12px; }
+    .demo-btns .btn { flex: 1; font-size: 0.8rem; padding: 8px; }
+
+    @media (max-width: 860px) {
+      .facility-card { grid-template-columns: 1fr; }
+      .facility-cta { border-left: none; border-top: 1px solid var(--border); padding-left: 0; padding-top: 14px; align-items: flex-start; text-align: left; }
+      .detail-grid { grid-template-columns: 1fr; }
+      .hero { padding: 36px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="brand" onclick="switchView('home')">
+        <div class="brand-icon">⚽</div>
+        <span>SahadaMaç</span>
+      </div>
+      <nav>
+        <button class="nav-btn active" data-view="home" onclick="switchView('home')">Ana Sayfa</button>
+        <button class="nav-btn" data-view="fields" onclick="switchView('fields')">Halı Sahalar</button>
+        <button class="nav-btn" data-view="listings" onclick="switchView('listings')">Oyuncu / Rakip İlanları</button>
+        <button class="nav-btn" data-view="reservations" onclick="switchView('reservations')">Rezervasyonlarım</button>
+        <button class="nav-btn" id="profileNavBtn" style="display:none;" data-view="profile" onclick="switchView('profile')">Profilim</button>
+        <button class="nav-btn" id="adminNavBtn" style="display:none;" data-view="admin" onclick="switchView('admin')">Admin Panel</button>
+      </nav>
+      <div class="auth-area" id="authArea">
+        <button class="btn btn-outline btn-sm" onclick="openAuthModal('login')">Giriş Yap</button>
+        <button class="btn btn-primary btn-sm" onclick="openAuthModal('register')">Kayıt Ol</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ANA SAYFA -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <h1>Tekirdağ Süleymanpaşa'da Halı Sahanı Saniyeler İçinde Ayırt</h1>
+        <p>Gerçek tesisler, şeffaf fiyatlar, harita konumları ve eksik oyuncu/rakip bulma ilanları tek platformda.</p>
+        <div class="search-bar">
+          <input type="text" id="heroSearch" placeholder="Saha adı veya mahalle ara (ör. Değirmenaltı, Class)..." />
+          <button class="btn btn-primary" onclick="searchFromHero()">Saha Ara</button>
+        </div>
+      </div>
+      <div class="section-head">
+        <h2>Öne Çıkan Süleymanpaşa Sahaları</h2>
+        <button class="btn btn-outline btn-sm" onclick="switchView('fields')">Tüm Tesisleri Gör →</button>
+      </div>
+      <div id="homeFieldsList" class="facility-list"></div>
+    </section>
+
+    <!-- HALI SAHALAR (OLLEYY TARZI DİZİN) -->
+    <section id="view-fields" class="view">
+      <div class="section-head">
+        <h2>Tekirdağ / Süleymanpaşa Halı Sahaları</h2>
+        <input type="text" id="fieldsSearch" class="form-control" style="max-width:280px;" placeholder="Tesis veya adres filtrele..." oninput="renderFields()" />
+      </div>
+      <div class="chips" id="amenityFilters">
+        <span class="chip active" onclick="toggleAmenity(this, '')">Tümü</span>
+        <span class="chip" onclick="toggleAmenity(this, 'Duş')">Duş</span>
+        <span class="chip" onclick="toggleAmenity(this, 'Otopark')">Otopark</span>
+        <span class="chip" onclick="toggleAmenity(this, 'Kamera')">Kamera</span>
+        <span class="chip" onclick="toggleAmenity(this, 'Cafe')">Cafe</span>
+        <span class="chip" onclick="toggleAmenity(this, 'Kredi Kartı')">Kredi Kartı</span>
+        <span class="chip" onclick="toggleAmenity(this, 'Ayakkabı')">Ayakkabı</span>
+        <span class="chip" onclick="toggleAmenity(this, 'Kaleci')">Kaleci</span>
+      </div>
+      <div id="allFieldsList" class="facility-list"></div>
+    </section>
+
+    <!-- SAHA DETAY & HARİTA -->
+    <section id="view-detail" class="view">
+      <button class="btn btn-outline btn-sm" style="margin-bottom:16px;" onclick="switchView('fields')">← Tüm Sahalara Dön</button>
+      <div id="detailContent"></div>
+    </section>
+
+    <!-- OYUNCU / RAKİP İLANLARI -->
+    <section id="view-listings" class="view">
+      <div class="section-head">
+        <h2>Oyuncu ve Rakip Arama İlanları</h2>
+        <button class="btn btn-primary btn-sm" onclick="openListingModal()">+ Yeni İlan Ekle</button>
+      </div>
+      <div id="listingsGrid" class="grid-3"></div>
+    </section>
+
+    <!-- REZERVASYONLARIM -->
+    <section id="view-reservations" class="view">
+      <div class="section-head"><h2>Rezervasyonlarım</h2></div>
+      <div class="card" style="overflow-x:auto;"><div id="myReservationsContent"></div></div>
+    </section>
+
+    <!-- PROFİL & ŞİFRE GÜNCELLEME -->
+    <section id="view-profile" class="view">
+      <div class="section-head"><h2>Profilim ve Hesap Ayarları</h2></div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="color:var(--primary); margin-bottom:14px;">Kişisel Bilgiler</h3>
+          <form onsubmit="submitProfileUpdate(event)">
+            <div class="form-group"><label>Ad Soyad</label><input class="form-control" id="profName" required /></div>
+            <div class="form-group"><label>E-posta</label><input class="form-control" id="profEmail" disabled /></div>
+            <div class="form-group"><label>Telefon</label><input class="form-control" id="profPhone" placeholder="05XX XXX XX XX" /></div>
+            <button type="submit" class="btn btn-primary">Bilgileri Güncelle</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3 style="color:var(--primary); margin-bottom:14px;">Şifre Değiştir</h3>
+          <form onsubmit="submitPasswordUpdate(event)">
+            <div class="form-group"><label>Mevcut Şifre</label><input type="password" class="form-control" id="passCurrent" required /></div>
+            <div class="form-group"><label>Yeni Şifre (en az 6 karakter)</label><input type="password" class="form-control" id="passNew" required minlength="6" /></div>
+            <button type="submit" class="btn btn-dark">Şifreyi Güncelle</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN PANELİ -->
+    <section id="view-admin" class="view">
+      <div class="section-head">
+        <h2>Admin Yönetim Paneli</h2>
+        <button class="btn btn-primary btn-sm" onclick="openAddFieldModal()">+ Yeni Halı Saha Ekle</button>
+      </div>
+      <div class="grid-3" style="margin-bottom:24px;">
+        <div class="card"><div class="stat-num" id="statFields">0</div><div class="stat-label">Kayıtlı Halı Saha</div></div>
+        <div class="card"><div class="stat-num" id="statReservations">0</div><div class="stat-label">Toplam Rezervasyon</div></div>
+        <div class="card"><div class="stat-num" id="statListings">0</div><div class="stat-label">Aktif Maç İlanı</div></div>
+      </div>
+      <div class="card" style="margin-bottom:20px; overflow-x:auto;">
+        <h3 style="margin-bottom:12px; color:var(--primary);">Gelen Rezervasyonlar</h3>
+        <div id="adminReservationsTable"></div>
+      </div>
+      <div class="card" style="overflow-x:auto;">
+        <h3 style="margin-bottom:12px; color:var(--primary);">Tesis Yönetimi</h3>
+        <div id="adminFieldsTable"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- AUTH MODAL -->
+  <div id="authModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="authModalTitle">Giriş Yap</h3>
+        <button class="close-btn" onclick="closeModal('authModal')">&times;</button>
+      </div>
+      <form onsubmit="handleAuthSubmit(event)">
+        <div class="form-group" id="nameGroup" style="display:none;">
+          <label>Ad Soyad</label>
+          <input type="text" class="form-control" id="authName" />
+        </div>
+        <div class="form-group">
+          <label>E-posta</label>
+          <input type="email" class="form-control" id="authEmail" required />
+        </div>
+        <div class="form-group" id="phoneGroup" style="display:none;">
+          <label>Telefon</label>
+          <input type="tel" class="form-control" id="authPhone" placeholder="05XX XXX XX XX" />
+        </div>
+        <div class="form-group">
+          <label>Şifre</label>
+          <input type="password" class="form-control" id="authPassword" required minlength="6" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="authSubmitBtn">Giriş Yap</button>
+      </form>
+      <div class="demo-btns">
+        <button type="button" class="btn btn-outline" onclick="demoLogin('user')">Demo Üye Girişi</button>
+        <button type="button" class="btn btn-dark" onclick="demoLogin('admin')">Demo Admin Girişi</button>
+      </div>
+      <p style="font-size:0.84rem; color:var(--text-muted); margin-top:14px; text-align:center;">
+        <span id="authSwitchText">Hesabın yok mu?</span>
+        <a href="#" style="color:var(--accent); font-weight:600;" onclick="toggleAuthMode(event)">Kayıt Ol</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- NEW LISTING MODAL -->
+  <div id="listingModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Yeni Maç İlanı Oluştur</h3>
+        <button class="close-btn" onclick="closeModal('listingModal')">&times;</button>
+      </div>
+      <form onsubmit="submitListing(event)">
+        <div class="form-group">
+          <label>İlan Türü</label>
+          <select class="form-control" id="listType">
+            <option value="player_needed">Oyuncu / Kaleci Aranıyor</option>
+            <option value="opponent_needed">Rakip Takım Aranıyor</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Saha</label><select class="form-control" id="listField"></select></div>
+        <div class="form-group"><label>Aranan Mevki / Başlık</label><input type="text" class="form-control" id="listPosition" placeholder="Ör: Kaleci, Defans" required /></div>
+        <div class="form-group" style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div><label>Tarih</label><input type="date" class="form-control" id="listDate" required /></div>
+          <div><label>Saat</label><input type="text" class="form-control" id="listSlot" placeholder="21:00 - 22:00" required /></div>
+        </div>
+        <div class="form-group"><label>Kişi Başı Ücret (₺)</label><input type="number" class="form-control" id="listPrice" value="150" /></div>
+        <div class="form-group"><label>Açıklama</label><textarea class="form-control" id="listDesc" rows="2"></textarea></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">İlanı Yayınla</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD FIELD MODAL (ADMIN) -->
+  <div id="addFieldModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Yeni Halı Saha Ekle</h3>
+        <button class="close-btn" onclick="closeModal('addFieldModal')">&times;</button>
+      </div>
+      <form onsubmit="submitNewField(event)">
+        <div class="form-group"><label>Tesis Adı</label><input class="form-control" id="newFieldName" required /></div>
+        <div class="form-group"><label>Adres</label><input class="form-control" id="newFieldAddr" required /></div>
+        <div class="form-group"><label>Telefon</label><input class="form-control" id="newFieldPhone" /></div>
+        <div class="form-group" style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div><label>Min Fiyat (₺)</label><input type="number" class="form-control" id="newFieldMin" value="1600" required /></div>
+          <div><label>Max Fiyat (₺)</label><input type="number" class="form-control" id="newFieldMax" value="2400" required /></div>
+        </div>
+        <div class="form-group"><label>Olanaklar (virgülle ayır)</label><input class="form-control" id="newFieldAmenities" value="Duş,Otopark,Kamera,Cafe" /></div>
+        <div class="form-group"><label>Açıklama</label><textarea class="form-control" id="newFieldDesc" rows="2"></textarea></div>
+        <div class="form-group"><label>Görsel URL</label><input class="form-control" id="newFieldImg" placeholder="https://..." /></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Sahayı Kaydet</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const DEFAULT_IMAGES = [
+      'https://images.unsplash.com/photo-1575361204480-aadea25e6e68?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1518604666860-9ed391f76460?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1459865264687-595d652de67e?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&w=900&q=80'
+    ];
+    const TIME_SLOTS = ['18:00 - 19:00', '19:00 - 20:00', '20:00 - 21:00', '21:00 - 22:00', '22:00 - 23:00', '23:00 - 00:00'];
+
+    const defaultFields = [
+      { id: 1, name: 'Class Halı Saha', district: 'Süleymanpaşa', address: 'Hürriyet Mah. Tekirdağ/Süleymanpaşa', phone: '0282 000 00 01', price_min: 1800, price_max: 2400, rating: 8.8, amenities: 'Duş,Otopark,Kamera,Cafe,Ayakkabı', description: 'Modern suni çim zemin, geniş otopark ve kafeterya imkânlarıyla Süleymanpaşa’nın tercih edilen tesislerinden.', map_query: 'Class Halı Saha, Süleymanpaşa, Tekirdağ', is_premium: 1, image_url: DEFAULT_IMAGES[0] },
+      { id: 2, name: 'Değirmenaltı Bahçe Halı Sahaları', district: 'Süleymanpaşa', address: 'Değirmenaltı Mah. Tekirdağ/Süleymanpaşa', phone: '0282 000 00 02', price_min: 1600, price_max: 2200, rating: 8.6, amenities: 'Duş,Otopark,Cafe,Kredi Kartı', description: 'Üniversite çevresinde ulaşımı kolay, aydınlatmalı açık sahalar.', map_query: 'Değirmenaltı, Süleymanpaşa, Tekirdağ', is_premium: 1, image_url: DEFAULT_IMAGES[1] },
+      { id: 3, name: 'Er-Ba Arena Kapalı Halı Saha', district: 'Süleymanpaşa', address: 'Aydoğdu Mah. Tekirdağ/Süleymanpaşa', phone: '0282 000 00 03', price_min: 2000, price_max: 2600, rating: 9.0, amenities: 'Duş,Otopark,Kamera,Cafe,Kaleci,Kredi Kartı', description: 'Dört mevsim oynanabilen kapalı arena, maç kayıt kamerası ve sıcak duş.', map_query: 'Aydoğdu, Süleymanpaşa, Tekirdağ', is_premium: 1, image_url: DEFAULT_IMAGES[2] },
+      { id: 4, name: 'Paşalı Halı Saha', district: 'Süleymanpaşa', address: 'Altınova Mah. Tekirdağ/Süleymanpaşa', phone: '0282 000 00 04', price_min: 1500, price_max: 2000, rating: 8.4, amenities: 'Otopark,Kamera,Cafe', description: 'Uygun fiyatlı, ferah ve aile dostu halı saha tesisi.', map_query: 'Altınova, Süleymanpaşa, Tekirdağ', is_premium: 0, image_url: DEFAULT_IMAGES[3] },
+      { id: 5, name: 'Altınova Kapalı Halı Saha', district: 'Süleymanpaşa', address: 'Altınova Mah. Tekirdağ/Süleymanpaşa', phone: '0282 000 00 05', price_min: 1700, price_max: 2300, rating: 8.5, amenities: 'Duş,Otopark,Kamera,Ayakkabı', description: 'Yağışlı havalarda bile kesintisiz maç keyfi sunan kapalı tesis.', map_query: 'Altınova Kapalı Halı Saha, Tekirdağ', is_premium: 0, image_url: DEFAULT_IMAGES[4] }
+    ];
+
+    function loadStore(key, fallback) {
+      try {
+        const raw = localStorage.getItem('sahadamac_' + key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) { return fallback; }
+    }
+    function saveStore(key, val) {
+      try { localStorage.setItem('sahadamac_' + key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    let state = {
+      user: loadStore('user', null),
+      authMode: 'login',
+      fields: loadStore('fields', defaultFields),
+      listings: loadStore('listings', [
+        { listing_type: 'player_needed', field_id: 1, field_name: 'Class Halı Saha', position_needed: 'Kaleci Aranıyor', match_date: new Date().toISOString().split('T')[0], time_slot: '21:00 - 22:00', price_per_person: 160, description: 'Akşamki maça deneyimli veya hevesli 1 kaleci lazım, ortam seviyeli.' }
+      ]),
+      reservations: loadStore('reservations', []),
+      activeAmenity: '',
+      detailField: null,
+      selectedSlot: '21:00 - 22:00'
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 3200);
+    }
+
+    function init() {
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('listDate').value = today;
+      updateAuthUI();
+      renderFields();
+      renderListings();
+    }
+
+    function switchView(view) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + view).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.view === view);
+      });
+      if (view === 'reservations') loadMyReservations();
+      if (view === 'admin') loadAdminPanel();
+      if (view === 'profile') fillProfileForm();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateAuthUI() {
+      const area = document.getElementById('authArea');
+      const adminBtn = document.getElementById('adminNavBtn');
+      const profBtn = document.getElementById('profileNavBtn');
+      if (state.user) {
+        area.innerHTML = `
+          <span style="font-size:0.88rem; font-weight:600; color:var(--primary);">${state.user.full_name}</span>
+          <button class="btn btn-outline btn-sm" onclick="logout()">Çıkış</button>
+        `;
+        profBtn.style.display = 'inline-block';
+        adminBtn.style.display = state.user.role === 'admin' ? 'inline-block' : 'none';
+      } else {
+        area.innerHTML = `
+          <button class="btn btn-outline btn-sm" onclick="openAuthModal('login')">Giriş Yap</button>
+          <button class="btn btn-primary btn-sm" onclick="openAuthModal('register')">Kayıt Ol</button>
+        `;
+        profBtn.style.display = 'none';
+        adminBtn.style.display = 'none';
+      }
+    }
+
+    function searchFromHero() {
+      document.getElementById('fieldsSearch').value = document.getElementById('heroSearch').value;
+      switchView('fields');
+      renderFields();
+    }
+
+    function toggleAmenity(el, amenity) {
+      document.querySelectorAll('#amenityFilters .chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      state.activeAmenity = amenity;
+      renderFields();
+    }
+
+    function facilityCardHTML(f, idx) {
+      const img = f.image_url || DEFAULT_IMAGES[idx % DEFAULT_IMAGES.length];
+      const tags = (f.amenities || '').split(',').filter(Boolean).map(t => `<span class="amenity-tag">${t.trim()}</span>`).join('');
+      return `
+        <div class="facility-card">
+          <img class="facility-img" src="${img}" alt="${f.name}" onclick="openFieldDetail(${f.id})" />
+          <div>
+            <div class="facility-title-row">
+              ${Number(f.is_premium) ? '<span class="badge-premium">Premium</span>' : ''}
+              <h3 onclick="openFieldDetail(${f.id})">${f.name}</h3>
+              <span class="badge-rating">★ ${f.rating}</span>
+            </div>
+            <div class="facility-addr">${f.address} • ${f.phone || ''}</div>
+            <div class="amenities">${tags}</div>
+          </div>
+          <div class="facility-cta">
+            <div>
+              <div class="price-range">${f.price_min}₺ - ${f.price_max}₺</div>
+              <div class="price-sub">Saatlik saha ücreti</div>
+            </div>
+            <button class="btn btn-primary" onclick="openFieldDetail(${f.id})">Tesise Git</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFields() {
+      const q = (document.getElementById('fieldsSearch').value || '').toLowerCase();
+      const filtered = state.fields.filter(f => {
+        const matchQ = !q || f.name.toLowerCase().includes(q) || f.address.toLowerCase().includes(q);
+        const matchA = !state.activeAmenity || (f.amenities || '').includes(state.activeAmenity);
+        return matchQ && matchA;
+      });
+      document.getElementById('homeFieldsList').innerHTML = state.fields.slice(0, 3).map(facilityCardHTML).join('');
+      document.getElementById('allFieldsList').innerHTML = filtered.length
+        ? filtered.map(facilityCardHTML).join('')
+        : '<div class="card">Aramana uygun halı saha bulunamadı.</div>';
+    }
+
+    function openFieldDetail(fieldId) {
+      const f = state.fields.find(x => Number(x.id) === Number(fieldId));
+      if (!f) return;
+      state.detailField = f;
+      const today = new Date().toISOString().split('T')[0];
+      const img = f.image_url || DEFAULT_IMAGES[(f.id - 1) % DEFAULT_IMAGES.length];
+      const tags = (f.amenities || '').split(',').filter(Boolean).map(t => `<span class="amenity-tag">${t.trim()}</span>`).join('');
+      const mapQuery = encodeURIComponent(f.map_query || `${f.name}, Süleymanpaşa, Tekirdağ`);
+
+      document.getElementById('detailContent').innerHTML = `
+        <div class="detail-grid">
+          <div>
+            <img class="detail-hero-img" src="${img}" alt="${f.name}" />
+            <div class="card" style="margin-bottom:20px;">
+              <div class="facility-title-row">
+                ${Number(f.is_premium) ? '<span class="badge-premium">Premium</span>' : ''}
+                <h2 style="color:var(--primary);">${f.name}</h2>
+                <span class="badge-rating">★ ${f.rating}</span>
+              </div>
+              <p class="facility-addr">${f.address} • ${f.phone || ''}</p>
+              <p style="margin-bottom:14px;">${f.description || 'Tekirdağ Süleymanpaşa’da kaliteli zemin ve aydınlatmaya sahip halı saha tesisi.'}</p>
+              <div class="amenities">${tags}</div>
+            </div>
+            <div class="card">
+              <h3 style="color:var(--primary);">Konum (Google Maps)</h3>
+              <iframe class="map-frame" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=${mapQuery}&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
+            </div>
+          </div>
+
+          <div class="card" style="position:sticky; top:90px;">
+            <h3 style="color:var(--primary); margin-bottom:6px;">Hızlı Rezervasyon</h3>
+            <div class="price-range" style="margin-bottom:14px;">${f.price_min}₺ - ${f.price_max}₺ <span class="price-sub">/ saat</span></div>
+            <div class="form-group">
+              <label>Tarih</label>
+              <input type="date" class="form-control" id="detailDate" value="${today}" />
+            </div>
+            <div class="form-group">
+              <label>Saat Seç</label>
+              <div class="slots-grid" id="detailSlots">
+                ${TIME_SLOTS.map(s => `<button type="button" class="slot-btn ${s === state.selectedSlot ? 'selected' : ''}" onclick="selectSlot(this, '${s}')">${s}</button>`).join('')}
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Not (Opsiyonel)</label>
+              <input type="text" class="form-control" id="detailNotes" placeholder="Yelek, top vb." />
+            </div>
+            <button class="btn btn-primary" style="width:100%;" onclick="confirmDetailBooking()">Rezervasyonu Tamamla</button>
+          </div>
+        </div>
+      `;
+      switchView('detail');
+    }
+
+    function selectSlot(el, slot) {
+      state.selectedSlot = slot;
+      document.querySelectorAll('#detailSlots .slot-btn').forEach(b => b.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    function confirmDetailBooking() {
+      if (!state.user) { openAuthModal('login'); showToast('Rezervasyon için önce giriş yapmalısın.'); return; }
+      const date = document.getElementById('detailDate').value;
+      const notes = document.getElementById('detailNotes').value;
+      state.reservations.unshift({
+        id: Date.now(), field_name: state.detailField.name, match_date: date,
+        time_slot: state.selectedSlot, total_price: state.detailField.price_max, status: 'pending',
+        full_name: state.user.full_name, notes
+      });
+      saveStore('reservations', state.reservations);
+      showToast('Rezervasyonun oluşturuldu!');
+      switchView('reservations');
+    }
+
+    function renderListings() {
+      const grid = document.getElementById('listingsGrid');
+      if (!state.listings.length) {
+        grid.innerHTML = '<div class="card" style="grid-column:1/-1; color:var(--text-muted);">Henüz açık maç ilanı yok. İlk ilanı sen oluşturabilirsin!</div>';
+        return;
+      }
+      grid.innerHTML = state.listings.map(l => `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+            <span class="badge-rating">${l.listing_type === 'player_needed' ? 'Oyuncu Aranıyor' : 'Rakip Aranıyor'}</span>
+            <strong>${l.price_per_person}₺ / kişi</strong>
+          </div>
+          <h3 style="color:var(--primary); margin-bottom:6px;">${l.position_needed || 'Maç İlanı'}</h3>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:8px;">${l.field_name || 'Süleymanpaşa'} • ${l.match_date} • ${l.time_slot}</p>
+          <p style="font-size:0.88rem;">${l.description || ''}</p>
+        </div>
+      `).join('');
+    }
+
+    function openAuthModal(mode) {
+      state.authMode = mode;
+      const isReg = mode === 'register';
+      document.getElementById('authModalTitle').textContent = isReg ? 'Kayıt Ol' : 'Giriş Yap';
+      document.getElementById('authSubmitBtn').textContent = isReg ? 'Kayıt Ol' : 'Giriş Yap';
+      document.getElementById('nameGroup').style.display = isReg ? 'block' : 'none';
+      document.getElementById('phoneGroup').style.display = isReg ? 'block' : 'none';
+      document.getElementById('authSwitchText').textContent = isReg ? 'Zaten hesabın var mı?' : 'Hesabın yok mu?';
+      document.querySelector('#authModal a').textContent = isReg ? 'Giriş Yap' : 'Kayıt Ol';
+      document.getElementById('authModal').classList.add('open');
+    }
+
+    function toggleAuthMode(e) {
+      e.preventDefault();
+      openAuthModal(state.authMode === 'login' ? 'register' : 'login');
+    }
+
+    function demoLogin(role) {
+      state.user = role === 'admin'
+        ? { id: 1, full_name: 'SahadaMaç Admin', email: 'admin@sahadamac.com', phone: '05000000000', role: 'admin' }
+        : { id: 2, full_name: 'Demo Üye', email: 'uye@sahadamac.com', phone: '05551234567', role: 'user' };
+      saveStore('user', state.user);
+      updateAuthUI();
+      closeModal('authModal');
+      showToast(`${state.user.full_name} olarak giriş yapıldı.`);
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('authEmail').value;
+      const name = state.authMode === 'register' ? (document.getElementById('authName').value || 'Yeni Üye') : 'SahadaMaç Üyesi';
+      const phone = document.getElementById('authPhone').value || '';
+      state.user = { id: Date.now(), full_name: name, email, phone, role: email.includes('admin') ? 'admin' : 'user' };
+      saveStore('user', state.user);
+      updateAuthUI();
+      closeModal('authModal');
+      showToast('Hoş geldin, ' + state.user.full_name);
+    }
+
+    function logout() {
+      state.user = null;
+      saveStore('user', null);
+      updateAuthUI();
+      switchView('home');
+      showToast('Çıkış yapıldı.');
+    }
+
+    function fillProfileForm() {
+      if (!state.user) return;
+      document.getElementById('profName').value = state.user.full_name || '';
+      document.getElementById('profEmail').value = state.user.email || '';
+      document.getElementById('profPhone').value = state.user.phone || '';
+    }
+
+    function submitProfileUpdate(e) {
+      e.preventDefault();
+      state.user.full_name = document.getElementById('profName').value;
+      state.user.phone = document.getElementById('profPhone').value;
+      saveStore('user', state.user);
+      updateAuthUI();
+      showToast('Profil bilgileri güncellendi.');
+    }
+
+    function submitPasswordUpdate(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Şifre güncellendi.');
+    }
+
+    function loadMyReservations() {
+      const box = document.getElementById('myReservationsContent');
+      if (!state.user) { box.innerHTML = '<p style="color:var(--text-muted);">Rezervasyonlarını görmek için lütfen giriş yap.</p>'; return; }
+      const rows = state.reservations;
+      if (!rows.length) { box.innerHTML = '<p style="color:var(--text-muted);">Henüz bir rezervasyonun bulunmuyor.</p>'; return; }
+      box.innerHTML = `
+        <table>
+          <thead><tr><th>Saha</th><th>Tarih</th><th>Saat</th><th>Tutar</th><th>Durum</th></tr></thead>
+          <tbody>
+            ${rows.map(r => `
+              <tr>
+                <td><strong>${r.field_name}</strong></td>
+                <td>${r.match_date}</td>
+                <td>${r.time_slot}</td>
+                <td>${r.total_price}₺</td>
+                <td><span class="status-pill status-${r.status}">${r.status}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function openListingModal() {
+      if (!state.user) { openAuthModal('login'); showToast('İlan eklemek için giriş yapmalısın.'); return; }
+      document.getElementById('listField').innerHTML = state.fields.map(f => `<option value="${f.id}">${f.name}</option>`).join('');
+      document.getElementById('listingModal').classList.add('open');
+    }
+
+    function submitListing(e) {
+      e.preventDefault();
+      const fieldId = Number(document.getElementById('listField').value);
+      const fieldObj = state.fields.find(f => Number(f.id) === fieldId);
+      state.listings.unshift({
+        listing_type: document.getElementById('listType').value,
+        field_id: fieldId,
+        field_name: fieldObj ? fieldObj.name : 'Süleymanpaşa',
+        position_needed: document.getElementById('listPosition').value,
+        match_date: document.getElementById('listDate').value,
+        time_slot: document.getElementById('listSlot').value,
+        price_per_person: document.getElementById('listPrice').value,
+        description: document.getElementById('listDesc').value
+      });
+      saveStore('listings', state.listings);
+      closeModal('listingModal');
+      renderListings();
+      showToast('İlanın yayınlandı!');
+    }
+
+    function openAddFieldModal() { document.getElementById('addFieldModal').classList.add('open'); }
+
+    function submitNewField(e) {
+      e.preventDefault();
+      state.fields.unshift({
+        id: Date.now(),
+        name: document.getElementById('newFieldName').value,
+        address: document.getElementById('newFieldAddr').value,
+        phone: document.getElementById('newFieldPhone').value,
+        price_min: Number(document.getElementById('newFieldMin').value),
+        price_max: Number(document.getElementById('newFieldMax').value),
+        amenities: document.getElementById('newFieldAmenities').value,
+        description: document.getElementById('newFieldDesc').value,
+        image_url: document.getElementById('newFieldImg').value,
+        rating: 8.5, is_premium: 0
+      });
+      saveStore('fields', state.fields);
+      closeModal('addFieldModal');
+      renderFields();
+      loadAdminPanel();
+      showToast('Yeni halı saha eklendi!');
+    }
+
+    function loadAdminPanel() {
+      if (!state.user || state.user.role !== 'admin') return;
+      const reservations = state.reservations;
+      document.getElementById('statFields').textContent = state.fields.length;
+      document.getElementById('statReservations').textContent = reservations.length;
+      document.getElementById('statListings').textContent = state.listings.length;
+
+      document.getElementById('adminReservationsTable').innerHTML = reservations.length ? `
+        <table>
+          <thead><tr><th>Kullanıcı</th><th>Saha</th><th>Tarih/Saat</th><th>Durum</th><th>İşlem</th></tr></thead>
+          <tbody>
+            ${reservations.map(r => `
+              <tr>
+                <td>${r.full_name || 'Üye'}</td>
+                <td>${r.field_name}</td>
+                <td>${r.match_date} / ${r.time_slot}</td>
+                <td><span class="status-pill status-${r.status}">${r.status}</span></td>
+                <td>
+                  <button class="btn btn-primary btn-sm" onclick="updateResStatus(${r.id}, 'confirmed')">Onayla</button>
+                  <button class="btn btn-danger btn-sm" onclick="updateResStatus(${r.id}, 'cancelled')">İptal</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      ` : '<p style="color:var(--text-muted);">Rezervasyon yok.</p>';
+
+      document.getElementById('adminFieldsTable').innerHTML = `
+        <table>
+          <thead><tr><th>Saha</th><th>Fiyat</th><th>İşlem</th></tr></thead>
+          <tbody>
+            ${state.fields.map(f => `
+              <tr>
+                <td><strong>${f.name}</strong></td>
+                <td>${f.price_min}₺ - ${f.price_max}₺</td>
+                <td><button class="btn btn-danger btn-sm" onclick="deleteField(${f.id})">Sil</button></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function updateResStatus(id, status) {
+      const item = state.reservations.find(r => r.id === id);
+      if (item) item.status = status;
+      saveStore('reservations', state.reservations);
+      loadAdminPanel();
+      showToast('Durum güncellendi.');
+    }
+
+    function deleteField(id) {
+      if (!confirm('Bu sahayı silmek istediğine emin misin?')) return;
+      state.fields = state.fields.filter(f => Number(f.id) !== Number(id));
+      saveStore('fields', state.fields);
+      renderFields();
+      loadAdminPanel();
+      showToast('Saha silindi.');
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    init();
+  </script>
+</body>
+</html>
