@@ -1,0 +1,2891 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SahadaMaç — Süleymanpaşa Halı Saha & Maç Platformu</title>
+  <meta name="description" content="Tekirdağ Süleymanpaşa bölgesindeki halı sahaları karşılaştır, açık ve kapalı saha fiyatlarını gör, anlık saat seçimiyle rezervasyon talebi gönder.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       1. TASARIM SİSTEMİ (DESIGN TOKENS)
+       ========================================================================== */
+    :root {
+      --bg: #F5F4F0;
+      --bg-alt: #ECEAE3;
+      --surface: #FFFFFF;
+      --border: #E1DFD7;
+      --border-hover: #C8C4B8;
+      --text: #141A17;
+      --text-2: #525B56;
+      --text-muted: #767E79;
+      --brand: #1B5E3C;
+      --brand-hover: #14482D;
+      --brand-soft: #E7F0EB;
+      --amber: #C2661A;
+      --amber-soft: #FBF1E6;
+      --danger: #B53528;
+      --danger-soft: #FAECEB;
+      --info: #1E4E6E;
+      --info-soft: #EBF2F7;
+
+      --shadow-pop: 0 12px 32px rgba(20, 26, 23, 0.09);
+      --radius-card: 12px;
+      --radius-btn: 8px;
+      --radius-badge: 5px;
+      --radius-pill: 999px;
+
+      --font-display: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --header-h: 68px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --t-fast: 160ms var(--ease);
+      --t-med: 240ms var(--ease);
+    }
+
+    [data-theme="dark"] {
+      --bg: #111513;
+      --bg-alt: #141A17;
+      --surface: #181E1B;
+      --border: #262F2A;
+      --border-hover: #36423B;
+      --text: #ECEFE9;
+      --text-2: #9AA59E;
+      --text-muted: #7C8881;
+      --brand: #3E9B6B;
+      --brand-hover: #4CB07C;
+      --brand-soft: rgba(62, 155, 107, 0.14);
+      --amber: #D98236;
+      --amber-soft: rgba(217, 130, 54, 0.14);
+      --danger: #D9534F;
+      --danger-soft: rgba(217, 83, 79, 0.14);
+      --info: #5B9BD5;
+      --info-soft: rgba(91, 155, 213, 0.14);
+      --shadow-pop: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* ==========================================================================
+       2. TEMEL SIFIRLAMA VE TİPOGRAFİ
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 15px; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      transition: background-color var(--t-med), color var(--t-med);
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-display);
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      color: var(--text);
+    }
+    .mono, .tabular {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+    img { display: block; max-width: 100%; }
+
+    :focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    @media (max-width: 767px) {
+      .container { padding: 0 16px; }
+      body { padding-bottom: 72px; }
+    }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); border: 0;
+    }
+
+    /* ==========================================================================
+       3. ORTAK BİLEŞENLER (BUTONLAR, ROZETLER, FORMLAR, KARTLAR)
+       ========================================================================== */
+    .icon {
+      width: 18px; height: 18px; stroke: currentColor; fill: none;
+      stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .icon-sm { width: 15px; height: 15px; }
+    .icon-lg { width: 22px; height: 22px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 16px; border-radius: var(--radius-btn);
+      font-weight: 600; font-size: 0.93rem; line-height: 1;
+      transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast), transform var(--t-fast);
+      white-space: nowrap; min-height: 40px;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--brand); color: #FFFFFF; border: 1px solid transparent;
+    }
+    .btn-primary:hover { background: var(--brand-hover); }
+    .btn-secondary {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--border-hover); background: var(--bg-alt); }
+    .btn-ghost {
+      background: transparent; color: var(--text-2); border: 1px solid transparent;
+    }
+    .btn-ghost:hover { background: var(--bg-alt); color: var(--text); }
+    .btn-danger {
+      background: var(--danger-soft); color: var(--danger); border: 1px solid transparent;
+    }
+    .btn-danger:hover { background: var(--danger); color: #FFFFFF; }
+    .btn-sm { padding: 7px 12px; font-size: 0.84rem; min-height: 34px; }
+    .btn-lg { padding: 13px 22px; font-size: 1rem; min-height: 46px; }
+    .btn-block { width: 100%; }
+    .btn-icon { width: 40px; height: 40px; padding: 0; border-radius: var(--radius-btn); }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 8px; border-radius: var(--radius-badge);
+      font-size: 0.76rem; font-weight: 600; line-height: 1.3;
+      border: 1px solid transparent; white-space: nowrap;
+    }
+    .badge-brand { background: var(--brand-soft); color: var(--brand); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-info { background: var(--info-soft); color: var(--info); }
+    .badge-neutral { background: var(--bg-alt); color: var(--text-2); border-color: var(--border); }
+
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 13px; border-radius: var(--radius-pill);
+      font-size: 0.84rem; font-weight: 500;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text-2);
+      transition: all var(--t-fast); white-space: nowrap;
+    }
+    .chip:hover { border-color: var(--border-hover); color: var(--text); }
+    .chip.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      transition: border-color var(--t-fast);
+    }
+    .card-hover:hover { border-color: var(--border-hover); }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: var(--text-2); }
+    .input, .select, .textarea {
+      width: 100%; padding: 9px 12px; border-radius: var(--radius-btn);
+      background: var(--surface); border: 1px solid var(--border);
+      font-size: 0.93rem; color: var(--text); min-height: 40px;
+      transition: border-color var(--t-fast);
+    }
+    .input:hover, .select:hover, .textarea:hover { border-color: var(--border-hover); }
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none; border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--brand-soft);
+    }
+    .textarea { min-height: 88px; resize: vertical; line-height: 1.5; }
+
+    .divider { height: 1px; background: var(--border); width: 100%; }
+
+    /* ==========================================================================
+       4. ÜST MENÜ (STICKY HEADER) VE MOBİL ALT BAR
+       ========================================================================== */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      height: var(--header-h);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center;
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      width: 100%;
+    }
+    .header-left { display: flex; align-items: center; gap: 16px; min-width: 0; }
+    .logo-link {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-family: var(--font-display); font-weight: 800; font-size: 1.2rem;
+      letter-spacing: -0.03em; color: var(--text);
+    }
+    .region-wrap { position: relative; }
+    .region-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 10px; border-radius: var(--radius-pill);
+      border: 1px solid var(--border); background: var(--surface);
+      font-size: 0.8rem; font-weight: 600; color: var(--text-2);
+    }
+    .region-pill:hover { border-color: var(--border-hover); color: var(--text); }
+
+    .main-nav { display: flex; align-items: center; gap: 4px; }
+    .nav-link {
+      padding: 8px 12px; border-radius: var(--radius-btn);
+      font-size: 0.9rem; font-weight: 600; color: var(--text-2);
+      transition: color var(--t-fast), background-color var(--t-fast);
+    }
+    .nav-link:hover { color: var(--text); background: var(--bg-alt); }
+    .nav-link.active { color: var(--brand); background: var(--brand-soft); }
+
+    .header-right { display: flex; align-items: center; gap: 6px; }
+    .fav-btn { position: relative; }
+    .count-dot {
+      position: absolute; top: 4px; right: 4px;
+      min-width: 16px; height: 16px; padding: 0 4px;
+      border-radius: 999px; background: var(--brand); color: #fff;
+      font-family: var(--font-mono); font-size: 0.65rem; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    .dropdown-wrap { position: relative; }
+    .dropdown-menu {
+      position: absolute; top: calc(100% + 8px); right: 0;
+      min-width: 230px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius-card);
+      box-shadow: var(--shadow-pop); padding: 6px; z-index: 80;
+      display: none;
+    }
+    .dropdown-menu.left { right: auto; left: 0; }
+    .dropdown-menu.open { display: block; animation: popIn 160ms var(--ease); }
+    .dropdown-item {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 10px; border-radius: 6px; font-size: 0.88rem; font-weight: 500;
+      color: var(--text); text-align: left;
+    }
+    .dropdown-item:hover { background: var(--bg-alt); }
+    .dropdown-item.muted { color: var(--text-muted); cursor: default; }
+    .dropdown-item.muted:hover { background: transparent; }
+    .dropdown-sep { height: 1px; background: var(--border); margin: 5px 4px; }
+
+    .avatar-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 4px 10px 4px 4px; border-radius: var(--radius-pill);
+      border: 1px solid var(--border); background: var(--surface);
+      font-size: 0.86rem; font-weight: 600;
+    }
+    .avatar-circle {
+      width: 28px; height: 28px; border-radius: 999px;
+      background: var(--brand); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 0.78rem; font-weight: 700;
+    }
+
+    .mobile-nav {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .mobile-nav-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; padding: 6px 2px; font-size: 0.68rem; font-weight: 600;
+      color: var(--text-muted); min-height: 44px;
+    }
+    .mobile-nav-btn.active { color: var(--brand); }
+
+    @media (max-width: 980px) {
+      .main-nav { display: none; }
+      .region-wrap { display: none; }
+    }
+    @media (max-width: 767px) {
+      .mobile-nav { display: grid; }
+      .hide-mobile { display: none !important; }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .page-view { animation: fadeIn 200ms var(--ease); flex: 1; }
+
+    /* ==========================================================================
+       5. HERO & KEŞFET SAYFASI
+       ========================================================================== */
+    .hero-section {
+      position: relative; overflow: hidden;
+      padding: 40px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-watermark {
+      position: absolute; right: -120px; top: -60px; width: 620px; height: 420px;
+      opacity: 0.035; pointer-events: none; color: var(--text);
+    }
+    .hero-grid {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+    .eyebrow {
+      font-family: var(--font-mono); font-size: 0.76rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand);
+      display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px;
+    }
+    .hero-title {
+      font-size: clamp(2rem, 3.6vw, 3.05rem); font-weight: 800;
+      letter-spacing: -0.035em; line-height: 1.08; margin-bottom: 16px;
+      max-width: 18ch;
+    }
+    .hero-sub {
+      font-size: 1.05rem; color: var(--text-2); max-width: 52ch; margin-bottom: 26px;
+    }
+
+    .search-bar {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-card); padding: 10px;
+      display: grid; grid-template-columns: 1.6fr 1fr 0.9fr 0.9fr auto; gap: 8px;
+      align-items: center; margin-bottom: 16px;
+    }
+    @media (max-width: 767px) {
+      .search-bar { grid-template-columns: 1fr 1fr; }
+      .search-bar .search-main { grid-column: 1 / -1; }
+      .search-bar .search-submit { grid-column: 1 / -1; }
+    }
+    .search-bar .input, .search-bar .select {
+      border-color: transparent; background: var(--bg);
+    }
+    .search-bar .input:focus, .search-bar .select:focus {
+      background: var(--surface); border-color: var(--brand);
+    }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    /* Sağ Panel: Bu Akşamın Açık Saatleri Panosu */
+    .board-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-card); overflow: hidden;
+    }
+    .board-head {
+      padding: 14px 16px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--bg-alt);
+    }
+    .board-head h3 { font-size: 0.95rem; font-weight: 700; }
+    .board-list { display: flex; flex-direction: column; }
+    .board-row {
+      padding: 12px 16px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap;
+    }
+    .board-row:last-child { border-bottom: none; }
+    .board-meta { min-width: 140px; flex: 1; }
+    .board-name { font-weight: 700; font-size: 0.92rem; display: block; }
+    .board-name:hover { color: var(--brand); }
+    .board-sub { font-size: 0.78rem; color: var(--text-muted); display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+    .mini-slots { display: flex; gap: 5px; flex-wrap: wrap; }
+    .slot-pill {
+      font-family: var(--font-mono); font-size: 0.76rem; font-weight: 600;
+      padding: 5px 8px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--brand);
+      transition: all var(--t-fast);
+    }
+    .slot-pill:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .slot-pill.booked {
+      color: var(--text-muted); background: var(--bg);
+      text-decoration: line-through; cursor: not-allowed; opacity: 0.65;
+    }
+    .slot-pill.booked:hover { background: var(--bg); color: var(--text-muted); border-color: var(--border); }
+
+    .hero-photo {
+      margin-top: 12px; border-radius: var(--radius-card); overflow: hidden;
+      border: 1px solid var(--border); aspect-ratio: 16 / 8.5; background: var(--bg-alt);
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Bölümler */
+    .section { padding: 52px 0; }
+    .section-alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-head {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+      margin-bottom: 24px; flex-wrap: wrap;
+    }
+    .section-title { font-size: clamp(1.35rem, 2.2vw, 1.75rem); font-weight: 800; }
+    .section-desc { color: var(--text-2); font-size: 0.94rem; margin-top: 4px; }
+
+    /* Yatay Kaydırılabilir Tesis Şeridi */
+    .carousel-track {
+      display: grid; grid-auto-flow: column; grid-auto-columns: calc(25% - 14px);
+      gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .carousel-track::-webkit-scrollbar { display: none; }
+    @media (max-width: 1120px) { .carousel-track { grid-auto-columns: calc(33.33% - 12px); } }
+    @media (max-width: 767px) { .carousel-track { grid-auto-columns: 82%; } }
+
+    .venue-mini-card { scroll-snap-align: start; overflow: hidden; display: flex; flex-direction: column; }
+    .venue-mini-media {
+      position: relative; aspect-ratio: 16 / 10; background: var(--bg-alt); overflow: hidden;
+    }
+    .venue-mini-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 300ms var(--ease); }
+    .venue-mini-card:hover .venue-mini-media img { transform: scale(1.03); }
+    .media-top-left { position: absolute; top: 10px; left: 10px; display: flex; gap: 5px; }
+    .media-fav {
+      position: absolute; top: 10px; right: 10px;
+      width: 34px; height: 34px; border-radius: 999px;
+      background: rgba(255,255,255,0.92); color: #141A17;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(20,26,23,0.1);
+    }
+    .media-fav.active { color: var(--danger); }
+    .venue-mini-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .venue-mini-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .rating-pill {
+      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600;
+      padding: 2px 6px; border-radius: 5px; background: var(--brand-soft); color: var(--brand);
+      white-space: nowrap;
+    }
+    .venue-mini-foot {
+      margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem;
+    }
+
+    /* Eksik Oyuncu & Rakip Dergi Şeridi */
+    .split-bulletin {
+      display: grid; grid-template-columns: 1.5fr 1fr; gap: 28px; align-items: start;
+    }
+    @media (max-width: 900px) { .split-bulletin { grid-template-columns: 1fr; } }
+    .bulletin-list { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); overflow: hidden; }
+    .bulletin-item {
+      padding: 15px 18px; border-bottom: 1px solid var(--border);
+      display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center;
+      transition: background-color var(--t-fast); cursor: pointer;
+    }
+    .bulletin-item:last-child { border-bottom: none; }
+    .bulletin-item:hover { background: var(--bg); }
+    .bulletin-time {
+      font-family: var(--font-mono); font-size: 0.85rem; font-weight: 600;
+      color: var(--brand); background: var(--brand-soft); padding: 6px 10px; border-radius: 6px;
+      text-align: center; min-width: 68px;
+    }
+    .cta-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card);
+      padding: 26px; display: flex; flex-direction: column; gap: 14px;
+    }
+
+    /* Nasıl Çalışır 01-02-03 */
+    .steps-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    @media (max-width: 767px) { .steps-row { grid-template-columns: 1fr; gap: 20px; } }
+    .step-item { border-top: 2px solid var(--text); padding-top: 16px; }
+    .step-num { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; color: var(--brand); margin-bottom: 8px; display: block; }
+    .step-item h3 { font-size: 1.1rem; margin-bottom: 6px; }
+    .step-item p { font-size: 0.9rem; color: var(--text-2); }
+
+    /* Mahalle + SSS */
+    .duo-grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 40px; }
+    @media (max-width: 900px) { .duo-grid { grid-template-columns: 1fr; } }
+    .hood-list { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+    .hood-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 4px; border-bottom: 1px solid var(--border);
+      font-weight: 600; transition: padding-left var(--t-fast), color var(--t-fast);
+    }
+    .hood-row:hover { padding-left: 8px; color: var(--brand); }
+
+    .accordion { border-top: 1px solid var(--border); }
+    .acc-item { border-bottom: 1px solid var(--border); }
+    .acc-trigger {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 15px 0; font-weight: 600; font-size: 0.96rem; text-align: left;
+    }
+    .acc-body { display: none; padding: 0 0 16px; color: var(--text-2); font-size: 0.92rem; line-height: 1.6; }
+    .acc-item.open .acc-body { display: block; }
+    .acc-item.open .acc-chevron { transform: rotate(180deg); }
+    .acc-chevron { transition: transform var(--t-fast); }
+
+    /* ==========================================================================
+       6. HALI SAHALAR DİZİNİ & BÖLÜNMÜŞ HARİTA
+       ========================================================================== */
+    .dir-toolbar {
+      padding: 18px 0; border-bottom: 1px solid var(--border); background: var(--surface);
+    }
+    .dir-toolbar-inner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .dir-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .dir-layout {
+      display: grid; grid-template-columns: 270px 1fr; gap: 24px; padding: 24px 0 56px;
+      align-items: start;
+    }
+    .dir-layout.map-mode { grid-template-columns: 1fr 440px; }
+    @media (max-width: 1120px) {
+      .dir-layout, .dir-layout.map-mode { grid-template-columns: 1fr; }
+      .filter-sidebar { display: none; }
+      .filter-sidebar.mobile-open {
+        display: block; position: fixed; inset: 0; z-index: 90;
+        background: var(--surface); padding: 20px; overflow-y: auto;
+      }
+    }
+
+    .filter-sidebar {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-card); padding: 18px; position: sticky; top: calc(var(--header-h) + 16px);
+    }
+    .filter-group { padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .filter-group:first-child { padding-top: 0; }
+    .filter-group:last-child { border-bottom: none; padding-bottom: 0; }
+    .filter-title { font-size: 0.85rem; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+    .check-row {
+      display: flex; align-items: center; gap: 8px; padding: 4px 0;
+      font-size: 0.87rem; color: var(--text-2); cursor: pointer;
+    }
+    .check-row input { width: 16px; height: 16px; accent-color: var(--brand); cursor: pointer; }
+
+    /* Yatay Satır Tesis Kartı */
+    .venue-row-card {
+      display: grid; grid-template-columns: 260px 1fr 190px;
+      overflow: hidden; margin-bottom: 16px;
+    }
+    @media (max-width: 820px) {
+      .venue-row-card { grid-template-columns: 1fr; }
+      .venue-row-price { border-left: none !important; border-top: 1px solid var(--border); flex-direction: row !important; align-items: center !important; justify-content: space-between; }
+    }
+    .venue-row-media { position: relative; min-height: 190px; background: var(--bg-alt); }
+    .venue-row-media img { width: 100%; height: 100%; object-fit: cover; }
+    .venue-row-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+    .venue-row-price {
+      padding: 16px; border-left: 1px solid var(--border);
+      display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; gap: 10px;
+      background: var(--bg);
+    }
+    .amenity-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .amenity-tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 0.76rem; color: var(--text-2);
+      padding: 3px 7px; border-radius: 5px; background: var(--bg); border: 1px solid var(--border);
+    }
+
+    /* Harita Paneli */
+    .map-panel {
+      position: sticky; top: calc(var(--header-h) + 16px);
+      height: calc(100dvh - var(--header-h) - 32px); min-height: 440px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-card); overflow: hidden; display: flex; flex-direction: column;
+    }
+    .map-svg-wrap { position: relative; flex: 1; background: #EAECE6; }
+    [data-theme="dark"] .map-svg-wrap { background: #141A17; }
+    .map-pin {
+      position: absolute; transform: translate(-50%, -100%);
+      padding: 5px 9px; border-radius: 6px;
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--text); font-family: var(--font-mono);
+      font-size: 0.76rem; font-weight: 600;
+      box-shadow: 0 4px 12px rgba(20,26,23,0.14);
+      transition: all var(--t-fast); z-index: 2; cursor: pointer;
+    }
+    .map-pin:hover, .map-pin.active {
+      background: var(--brand); color: #fff; border-color: var(--brand);
+      transform: translate(-50%, -110%) scale(1.06); z-index: 10;
+    }
+    .map-popup {
+      position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 20;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-card); padding: 12px;
+      box-shadow: var(--shadow-pop); display: flex; gap: 12px; align-items: center;
+    }
+
+    /* ==========================================================================
+       7. SAHA DETAY SAYFASI
+       ========================================================================== */
+    .breadcrumb {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      font-size: 0.84rem; color: var(--text-muted); padding: 18px 0 12px;
+    }
+    .breadcrumb a:hover { color: var(--text); }
+
+    .bento-gallery {
+      display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 175px 175px;
+      gap: 8px; border-radius: var(--radius-card); overflow: hidden; margin-bottom: 28px;
+      position: relative;
+    }
+    .bento-gallery .bento-main { grid-row: 1 / 3; }
+    .bento-item { position: relative; background: var(--bg-alt); cursor: pointer; overflow: hidden; }
+    .bento-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 280ms var(--ease); }
+    .bento-item:hover img { transform: scale(1.03); }
+    .bento-more-btn { position: absolute; right: 12px; bottom: 12px; z-index: 2; }
+    @media (max-width: 767px) {
+      .bento-gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 100px; }
+      .bento-gallery .bento-main { grid-column: 1 / -1; grid-row: auto; }
+      .bento-gallery .bento-extra { display: none; }
+    }
+
+    .detail-layout {
+      display: grid; grid-template-columns: 1.85fr 1fr; gap: 32px; align-items: start;
+      padding-bottom: 64px;
+    }
+    @media (max-width: 1024px) {
+      .detail-layout { grid-template-columns: 1fr; }
+    }
+
+    .detail-block { padding: 26px 0; border-bottom: 1px solid var(--border); }
+    .detail-block:first-child { padding-top: 0; }
+    .detail-block:last-child { border-bottom: none; }
+
+    .pitch-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .date-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 18px; }
+    @media (max-width: 600px) { .date-strip { grid-template-columns: repeat(4, 1fr); } }
+    .date-tile {
+      padding: 9px 6px; border-radius: var(--radius-btn);
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      transition: all var(--t-fast);
+    }
+    .date-tile:hover { border-color: var(--border-hover); }
+    .date-tile.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .date-tile .d-day { font-size: 0.72rem; opacity: 0.75; font-weight: 600; }
+    .date-tile .d-num { font-family: var(--font-mono); font-size: 0.92rem; font-weight: 600; }
+
+    .slot-group { margin-bottom: 18px; }
+    .slot-group-label {
+      font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 8px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+    .slot-cell {
+      padding: 10px 8px; border-radius: var(--radius-btn);
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      transition: all var(--t-fast); position: relative;
+    }
+    .slot-cell .s-time { font-family: var(--font-mono); font-size: 0.88rem; font-weight: 600; }
+    .slot-cell .s-price { font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-2); }
+    .slot-cell:hover:not(:disabled) { border-color: var(--brand); background: var(--brand-soft); }
+    .slot-cell.selected {
+      background: var(--brand); color: #fff; border-color: var(--brand);
+    }
+    .slot-cell.selected .s-price { color: rgba(255,255,255,0.88); }
+    .slot-cell.booked, .slot-cell.maint {
+      background: var(--bg-alt); color: var(--text-muted); cursor: not-allowed; opacity: 0.65;
+    }
+    .slot-cell.booked .s-time { text-decoration: line-through; }
+    .slot-cell.last-dot::after {
+      content: ''; position: absolute; top: 6px; right: 6px;
+      width: 6px; height: 6px; border-radius: 999px; background: var(--amber);
+    }
+
+    .booking-drawer {
+      position: sticky; top: calc(var(--header-h) + 16px);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-card); padding: 20px;
+    }
+    .summary-row {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.9rem; padding: 6px 0;
+    }
+    .split-calc {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius-btn); padding: 12px; margin: 12px 0;
+    }
+    .split-btns { display: flex; gap: 6px; margin-top: 8px; }
+    .split-btns button {
+      flex: 1; padding: 6px 4px; border-radius: 6px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface);
+    }
+    .split-btns button.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+    .rating-bar-row { display: grid; grid-template-columns: 130px 1fr 38px; gap: 10px; align-items: center; font-size: 0.85rem; }
+    .bar-track { height: 7px; border-radius: 999px; background: var(--bg-alt); overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--brand); border-radius: 999px; }
+
+    .review-card { padding: 16px 0; border-bottom: 1px solid var(--border); }
+    .review-card:last-child { border-bottom: none; }
+    .owner-reply {
+      margin-top: 10px; padding: 10px 12px; border-radius: 8px;
+      background: var(--bg); border-left: 3px solid var(--brand); font-size: 0.86rem;
+    }
+
+    /* ==========================================================================
+       8. MAÇ PANOSU, REZERVASYONLAR, PROFİL, ADMİN
+       ========================================================================== */
+    .tabs-bar {
+      display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--border);
+      margin-bottom: 20px; padding-bottom: 10px;
+    }
+    .tab-btn {
+      padding: 8px 14px; border-radius: var(--radius-btn);
+      font-size: 0.89rem; font-weight: 600; color: var(--text-2);
+    }
+    .tab-btn:hover { background: var(--bg-alt); color: var(--text); }
+    .tab-btn.active { background: var(--text); color: var(--bg); }
+
+    .board-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (max-width: 820px) { .board-grid { grid-template-columns: 1fr; } }
+    .listing-card { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .progress-bar { height: 6px; border-radius: 999px; background: var(--bg-alt); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--brand); }
+
+    .res-row {
+      display: grid; grid-template-columns: 110px 1fr auto; gap: 16px;
+      padding: 16px; align-items: center; margin-bottom: 12px;
+    }
+    @media (max-width: 680px) {
+      .res-row { grid-template-columns: 1fr; }
+      .res-thumb { aspect-ratio: 16 / 9; }
+    }
+    .res-thumb { width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; object-fit: cover; background: var(--bg-alt); }
+
+    /* Admin Paneli */
+    .admin-layout { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100dvh - var(--header-h)); }
+    @media (max-width: 900px) { .admin-layout { grid-template-columns: 1fr; } }
+    .admin-sidebar {
+      background: var(--surface); border-right: 1px solid var(--border); padding: 16px 12px;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .admin-nav-btn {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+      border-radius: var(--radius-btn); font-size: 0.9rem; font-weight: 600;
+      color: var(--text-2); text-align: left;
+    }
+    .admin-nav-btn:hover { background: var(--bg-alt); color: var(--text); }
+    .admin-nav-btn.active { background: var(--brand-soft); color: var(--brand); }
+    .admin-main { padding: 24px; min-width: 0; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+    @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-card { padding: 16px; }
+    .kpi-val { font-family: var(--font-mono); font-size: 1.65rem; font-weight: 600; margin-top: 6px; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    th { background: var(--bg-alt); font-size: 0.78rem; font-weight: 700; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.04em; }
+    tr:last-child td { border-bottom: none; }
+
+    .cal-cell {
+      padding: 6px 8px; border-radius: 5px; font-family: var(--font-mono); font-size: 0.72rem;
+      font-weight: 600; cursor: pointer; text-align: center; min-width: 78px;
+      border: 1px solid transparent;
+    }
+    .cal-cell.free { background: var(--brand-soft); color: var(--brand); }
+    .cal-cell.pending { background: var(--amber-soft); color: var(--amber); }
+    .cal-cell.confirmed { background: var(--info-soft); color: var(--info); }
+    .cal-cell.maint { background: var(--danger-soft); color: var(--danger); }
+
+    /* ==========================================================================
+       9. MODAL, LIGHTBOX, TOAST, FOOTER
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 120;
+      background: rgba(17, 21, 19, 0.56);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 150ms var(--ease); }
+    .modal-box {
+      width: 100%; max-width: 560px; max-height: 92dvh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-card); box-shadow: var(--shadow-pop);
+      position: relative;
+    }
+    .modal-box.wide { max-width: 780px; }
+    .modal-head {
+      padding: 16px 20px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .modal-body { padding: 20px; }
+    .modal-foot {
+      padding: 14px 20px; border-top: 1px solid var(--border);
+      display: flex; justify-content: flex-end; gap: 8px;
+    }
+
+    .auth-split { display: grid; grid-template-columns: 0.9fr 1.1fr; }
+    @media (max-width: 680px) { .auth-split { grid-template-columns: 1fr; } .auth-brand { display: none; } }
+    .auth-brand {
+      background: var(--bg-alt); border-right: 1px solid var(--border);
+      padding: 28px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+
+    .toast-container {
+      position: fixed; right: 20px; bottom: 20px; z-index: 200;
+      display: flex; flex-direction: column; gap: 8px; max-width: 360px;
+    }
+    @media (max-width: 767px) { .toast-container { right: 12px; left: 12px; bottom: 80px; max-width: none; } }
+    .toast {
+      background: var(--text); color: var(--bg);
+      padding: 12px 14px; border-radius: var(--radius-btn);
+      box-shadow: var(--shadow-pop); font-size: 0.88rem; font-weight: 500;
+      display: flex; align-items: center; gap: 10px;
+      animation: popIn 180ms var(--ease);
+    }
+
+    .site-footer {
+      margin-top: auto; background: var(--surface); border-top: 1px solid var(--border);
+      padding: 48px 0 28px;
+    }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; margin-bottom: 32px; }
+    @media (max-width: 820px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr; } }
+    .footer-title { font-size: 0.84rem; font-weight: 700; margin-bottom: 12px; color: var(--text); }
+    .footer-links { display: flex; flex-direction: column; gap: 8px; font-size: 0.87rem; color: var(--text-2); }
+    .footer-links a:hover, .footer-links button:hover { color: var(--brand); text-align: left; }
+    .footer-bottom {
+      padding-top: 20px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; font-size: 0.8rem; color: var(--text-muted);
+    }
+
+    .empty-state {
+      padding: 48px 20px; text-align: center; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius-card);
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+    .mobile-detail-bar {
+      display: none; position: fixed; bottom: 64px; left: 0; right: 0; z-index: 55;
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 10px 16px; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    @media (max-width: 1024px) {
+      .mobile-detail-bar.show { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ÜST MENÜ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="#/" class="logo-link" aria-label="SahadaMaç Ana Sayfa">
+          <svg width="28" height="22" viewBox="0 0 28 22" fill="none" aria-hidden="true">
+            <rect x="1.25" y="1.25" width="25.5" height="19.5" rx="3" stroke="currentColor" stroke-width="2" />
+            <line x1="14" y1="1.5" x2="14" y2="20.5" stroke="currentColor" stroke-width="1.75" />
+            <circle cx="14" cy="11" r="3.2" stroke="var(--brand)" stroke-width="1.75" />
+          </svg>
+          <span>SahadaMaç</span>
+        </a>
+
+        <div class="dropdown-wrap region-wrap">
+          <button class="region-pill" onclick="UI.toggleDropdown('regionMenu', event)" aria-label="Bölge seç">
+            <span data-icon="mapPin" data-size="14"></span>
+            <span>Süleymanpaşa</span>
+            <span data-icon="chevronDown" data-size="14"></span>
+          </button>
+          <div id="regionMenu" class="dropdown-menu left">
+            <button class="dropdown-item" onclick="UI.closeDropdowns()">
+              <span>Süleymanpaşa (Tekirdağ)</span>
+              <span class="badge badge-brand">Aktif</span>
+            </button>
+            <div class="dropdown-item muted"><span>Çorlu</span><span class="badge badge-neutral">Yakında</span></div>
+            <div class="dropdown-item muted"><span>Çerkezköy</span><span class="badge badge-neutral">Yakında</span></div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Ana menü">
+        <a href="#/" class="nav-link" data-nav="home">Keşfet</a>
+        <a href="#/sahalar" class="nav-link" data-nav="venues">Halı Sahalar</a>
+        <a href="#/mac-panosu" class="nav-link" data-nav="board">Maç Panosu</a>
+        <a href="#/tesis-ekle" class="nav-link" data-nav="add-venue">Tesisini Ekle</a>
+      </nav>
+
+      <div class="header-right">
+        <button class="btn btn-ghost btn-icon" onclick="UI.openCmdPalette()" title="Hızlı arama (Ctrl+K)" aria-label="Hızlı arama">
+          <span data-icon="search"></span>
+        </button>
+        <button class="btn btn-ghost btn-icon" onclick="UI.toggleTheme()" title="Tema değiştir" aria-label="Tema değiştir">
+          <span id="themeIcon"></span>
+        </button>
+        <button class="btn btn-ghost btn-icon fav-btn" onclick="location.hash='#/maclarim?tab=favs'" title="Favori sahalar" aria-label="Favoriler">
+          <span data-icon="heart"></span>
+          <span id="favBadge" class="count-dot" style="display:none">0</span>
+        </button>
+        <div id="authHeaderSlot"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ANA İÇERİK (SPA ROUTER) -->
+  <main id="app" class="page-view"></main>
+
+  <!-- MOBİL ALT NAVİGASYON -->
+  <nav class="mobile-nav" aria-label="Mobil menü">
+    <a href="#/" class="mobile-nav-btn" data-mnav="home"><span data-icon="compass"></span><span>Keşfet</span></a>
+    <a href="#/sahalar" class="mobile-nav-btn" data-mnav="venues"><span data-icon="grid"></span><span>Sahalar</span></a>
+    <a href="#/mac-panosu" class="mobile-nav-btn" data-mnav="board"><span data-icon="users"></span><span>İlanlar</span></a>
+    <a href="#/maclarim" class="mobile-nav-btn" data-mnav="bookings"><span data-icon="calendar"></span><span>Maçlarım</span></a>
+    <a href="#/profil" class="mobile-nav-btn" data-mnav="profile"><span data-icon="user"></span><span>Profil</span></a>
+  </nav>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#/" class="logo-link" style="margin-bottom:10px;">
+            <svg width="24" height="19" viewBox="0 0 28 22" fill="none" aria-hidden="true">
+              <rect x="1.25" y="1.25" width="25.5" height="19.5" rx="3" stroke="currentColor" stroke-width="2" />
+              <line x1="14" y1="1.5" x2="14" y2="20.5" stroke="currentColor" stroke-width="1.75" />
+              <circle cx="14" cy="11" r="3.2" stroke="var(--brand)" stroke-width="1.75" />
+            </svg>
+            <span>SahadaMaç</span>
+          </a>
+          <p style="font-size:0.88rem;color:var(--text-2);max-width:34ch;margin-top:8px;">
+            Tekirdağ / Süleymanpaşa bölgesindeki halı sahaları, anlık boş saatleri ve eksik oyuncu ilanlarını tek çatı altında listeleyen yerel rehber.
+          </p>
+        </div>
+        <div>
+          <div class="footer-title">Mahalleler</div>
+          <div class="footer-links">
+            <a href="#/sahalar?mahalle=Değirmenaltı">Değirmenaltı</a>
+            <a href="#/sahalar?mahalle=Hürriyet">Hürriyet</a>
+            <a href="#/sahalar?mahalle=Altınova">Altınova</a>
+            <a href="#/sahalar?mahalle=Aydoğdu">Aydoğdu</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-title">Platform</div>
+          <div class="footer-links">
+            <a href="#/sahalar">Halı Sahalar</a>
+            <a href="#/mac-panosu">Maç Panosu</a>
+            <a href="#/tesis-ekle">Tesisini Ekle</a>
+            <button onclick="UI.openInfoModal('sss')">Sık Sorulanlar</button>
+          </div>
+        </div>
+        <div>
+          <div class="footer-title">Bilgilendirme & Yasal</div>
+          <div class="footer-links">
+            <button onclick="UI.openInfoModal('hakkimizda')">Hakkımızda</button>
+            <button onclick="UI.openInfoModal('iletisim')">İletişim</button>
+            <button onclick="UI.openInfoModal('kvkk')">KVKK Aydınlatma</button>
+            <button onclick="UI.openInfoModal('kosullar')">Kullanım Koşulları</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>2026 SahadaMaç · Tekirdağ / Süleymanpaşa</span>
+        <span>Listelenen tesis fiyatları, saatler, iletişim numaraları ve yorumlar temsili örnek verilerdir.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GLOBAL MODAL, CMD PALETTE, TOAST -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" onclick="if(event.target===this) UI.closeModal()">
+    <div id="modalBox" class="modal-box"></div>
+  </div>
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       1. YARDIMCI FONKSİYONLAR & İKON SETİ (LUCIDE 1.75px INLINE SVG)
+       ========================================================================== */
+    const escapeHtml = (str) => String(str ?? '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+    const FALLBACK_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400"><rect width="640" height="400" fill="#234935"/><rect x="40" y="30" width="560" height="340" rx="10" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="4"/><line x1="320" y1="30" x2="320" y2="370" stroke="rgba(255,255,255,0.28)" stroke-width="3"/><circle cx="320" cy="200" r="56" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="3"/><rect x="40" y="125" width="70" height="150" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="3"/><rect x="530" y="125" width="70" height="150" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="3"/></svg>`
+    );
+
+    const ICONS = {
+      search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+      mapPin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+      chevronDown: '<path d="m6 9 6 6 6-6"/>',
+      chevronLeft: '<path d="m15 18-6-6 6-6"/>',
+      chevronRight: '<path d="m9 18 6-6-6-6"/>',
+      heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+      moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+      compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+      grid: '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+      users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+      calendar: '<rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>',
+      user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+      x: '<path d="M18 6 6 18M6 6l12 12"/>',
+      check: '<path d="M20 6 9 17l-5-5"/>',
+      clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+      share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>',
+      phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+      filter: '<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>',
+      map: '<polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/>',
+      list: '<line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/>',
+      shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>',
+      plus: '<path d="M5 12h14M12 5v14"/>',
+      trash: '<path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+      edit: '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
+      copy: '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+      star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+      logOut: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>',
+      settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-15.66 5.66-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+      barChart: '<line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/>',
+      message: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+      camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>'
+    };
+
+    const icon = (name, size = 18, cls = '') =>
+      `<svg class="icon ${cls}" style="width:${size}px;height:${size}px" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ICONS.grid}</svg>`;
+
+    const formatMoney = (n) => new Intl.NumberFormat('tr-TR').format(Math.round(n)) + ' ₺';
+
+    const getDaysFromToday = (count = 7) => {
+      const days = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
+      const months = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+      const out = [];
+      const base = new Date();
+      for (let i = 0; i < count; i++) {
+        const d = new Date(base);
+        d.setDate(base.getDate() + i);
+        const iso = d.toISOString().slice(0, 10);
+        const label = i === 0 ? 'Bugün' : i === 1 ? 'Yarın' : days[d.getDay()];
+        out.push({ iso, label, num: `${d.getDate()} ${months[d.getMonth()]}`, short: `${d.getDate()} ${months[d.getMonth()]} ${days[d.getDay()]}` });
+      }
+      return out;
+    };
+
+    const HOURS = ['12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00','21:00','22:00','23:00','00:00'];
+
+    const STATUS_LABELS = {
+      pending: { text: 'Onay Bekliyor', cls: 'badge-amber' },
+      confirmed: { text: 'Onaylandı', cls: 'badge-brand' },
+      cancelled: { text: 'İptal Edildi', cls: 'badge-danger' },
+      maint: { text: 'Bakımda / Kapalı', cls: 'badge-neutral' }
+    };
+
+    /* ==========================================================================
+       2. VERİ KATMANI (DataStore + localStorage)
+       ========================================================================== */
+    const STORE_KEY = 'sahadamac_store_v1';
+
+    const IMG_POOL = {
+      a: 'https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&w=1000&q=75',
+      b: 'https://images.unsplash.com/photo-1575361204480-aadea25e6e68?auto=format&fit=crop&w=1000&q=75',
+      c: 'https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=1000&q=75',
+      d: 'https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=1000&q=75',
+      e: 'https://images.unsplash.com/photo-1518604666860-9ed391f76460?auto=format&fit=crop&w=1000&q=75',
+      f: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1000&q=75'
+    };
+
+    const seedData = () => {
+      const days = getDaysFromToday(7);
+      const today = days[0].iso;
+      const tomorrow = days[1].iso;
+      const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+
+      return {
+        theme: 'light',
+        sessionUserId: null,
+        favorites: ['class-hali-saha'],
+        users: [
+          {
+            id: 'u-member', name: 'Emre K.', email: 'emre@sahadamac.example', role: 'member',
+            phone: '0532 000 11 22', hood: 'Değirmenaltı', password: 'demo',
+            playerCard: { position: 'Orta Saha', foot: 'Sağ', level: 'Orta', hours: '20:00 – 23:00', note: 'Haftada iki akşam düzenli oynarım, takım oyununa yatkınım.' }
+          },
+          {
+            id: 'u-admin', name: 'Tolga S.', email: 'yonetim@sahadamac.example', role: 'admin',
+            phone: '0282 000 00 99', hood: 'Hürriyet', password: 'admin',
+            playerCard: { position: 'Kaleci', foot: 'İki Ayak', level: 'Rekabetçi', hours: '21:00 – 00:00', note: 'Tesis yöneticisi ve aktif kaleci.' }
+          },
+          {
+            id: 'u-2', name: 'Mertcan A.', email: 'mertcan@sahadamac.example', role: 'member',
+            phone: '0533 000 22 33', hood: 'Aydoğdu', password: 'demo',
+            playerCard: { position: 'Forvet', foot: 'Sol', level: 'Orta', hours: '19:00 – 22:00', note: '' }
+          }
+        ],
+        venues: [
+          {
+            id: 'class-hali-saha',
+            name: 'Class Halı Saha',
+            neighborhood: 'Hürriyet',
+            distanceKm: 2.4,
+            address: 'Hürriyet Mah. Çorlu Yolu Cad. No:14, Süleymanpaşa / Tekirdağ (temsili)',
+            mapsQuery: 'Hurriyet Mahallesi Suleymanpasa Tekirdag',
+            phone: '0282 261 00 11',
+            hours: '09:00 – 02:00',
+            recommended: true,
+            rating: 9.0,
+            reviewCount: 42,
+            mapPos: { x: 64, y: 38 },
+            amenities: ['Duş', 'Soyunma Odası', 'Otopark', 'Maç Kamerası', 'Kafeterya', 'Kredi Kartı', 'Ayakkabı Kiralama'],
+            images: [IMG_POOL.a, IMG_POOL.b, IMG_POOL.c, IMG_POOL.d, IMG_POOL.e],
+            pitches: [
+              { id: 'class-1', name: 'Saha 1 · 7v7 Kapalı', type: 'Kapalı', format: '7v7', size: '40×20m', grass: '55mm FIFA Onaylı', dayPrice: 1700, primePrice: 2300, nightPrice: 1950 },
+              { id: 'class-2', name: 'Saha 2 · 8v8 Açık', type: 'Açık', format: '8v8', size: '48×26m', grass: '50mm Hibrit Çim', dayPrice: 1550, primePrice: 2100, nightPrice: 1800 }
+            ]
+          },
+          {
+            id: 'degirmenalti-bahce',
+            name: 'Değirmenaltı Bahçe Halı Sahaları',
+            neighborhood: 'Değirmenaltı',
+            distanceKm: 4.1,
+            address: 'Değirmenaltı Mah. Üniversite Cad. No:8, Süleymanpaşa / Tekirdağ (temsili)',
+            mapsQuery: 'Degirmenalti Mahallesi Suleymanpasa Tekirdag',
+            phone: '0282 293 00 22',
+            hours: '10:00 – 01:00',
+            recommended: true,
+            rating: 8.8,
+            reviewCount: 36,
+            mapPos: { x: 82, y: 66 },
+            amenities: ['Duş', 'Soyunma Odası', 'Otopark', 'Kafeterya', 'Ayakkabı Kiralama', 'Tribün'],
+            images: [IMG_POOL.b, IMG_POOL.e, IMG_POOL.f, IMG_POOL.a],
+            pitches: [
+              { id: 'deg-1', name: 'Bahçe A · 7v7 Açık', type: 'Açık', format: '7v7', size: '42×22m', grass: '55mm Monofilament', dayPrice: 1450, primePrice: 1950, nightPrice: 1650 },
+              { id: 'deg-2', name: 'Bahçe B · 6v6 Açık', type: 'Açık', format: '6v6', size: '36×18m', grass: '50mm Çim', dayPrice: 1300, primePrice: 1750, nightPrice: 1500 }
+            ]
+          },
+          {
+            id: 'er-ba-arena',
+            name: 'Er-Ba Arena Kapalı Halı Saha',
+            neighborhood: 'Aydoğdu',
+            distanceKm: 3.2,
+            address: 'Aydoğdu Mah. Stadyum Sok. No:5, Süleymanpaşa / Tekirdağ (temsili)',
+            mapsQuery: 'Aydogdu Mahallesi Suleymanpasa Tekirdag',
+            phone: '0282 262 00 33',
+            hours: '09:00 – 02:00',
+            recommended: true,
+            rating: 9.2,
+            reviewCount: 54,
+            mapPos: { x: 34, y: 44 },
+            amenities: ['Duş', 'Soyunma Odası', 'Otopark', 'Maç Kamerası', 'Tribün', 'Kredi Kartı', 'Mescit', 'Kaleci Desteği'],
+            images: [IMG_POOL.c, IMG_POOL.d, IMG_POOL.a, IMG_POOL.f],
+            pitches: [
+              { id: 'erba-1', name: 'Arena · 7v7 Kapalı', type: 'Kapalı', format: '7v7', size: '44×22m', grass: '60mm Yumuşak Doku', dayPrice: 1900, primePrice: 2450, nightPrice: 2100 }
+            ]
+          },
+          {
+            id: 'pasali-hali-saha',
+            name: 'Paşalı Halı Saha',
+            neighborhood: 'Altınova',
+            distanceKm: 2.9,
+            address: 'Altınova Mah. Sahil Yolu Cad. No:21, Süleymanpaşa / Tekirdağ (temsili)',
+            mapsQuery: 'Altinova Mahallesi Suleymanpasa Tekirdag',
+            phone: '0282 264 00 44',
+            hours: '10:00 – 00:00',
+            recommended: false,
+            rating: 8.3,
+            reviewCount: 19,
+            mapPos: { x: 22, y: 72 },
+            amenities: ['Otopark', 'Soyunma Odası', 'Kafeterya', 'Ayakkabı Kiralama'],
+            images: [IMG_POOL.d, IMG_POOL.a, IMG_POOL.b],
+            pitches: [
+              { id: 'pas-1', name: 'Saha 1 · 7v7 Açık', type: 'Açık', format: '7v7', size: '40×20m', grass: '50mm Çim', dayPrice: 1250, primePrice: 1750, nightPrice: 1450 }
+            ]
+          },
+          {
+            id: 'altinova-kapali',
+            name: 'Altınova Kapalı Halı Saha',
+            neighborhood: 'Altınova',
+            distanceKm: 3.5,
+            address: 'Altınova Mah. Pazar Cad. No:3, Süleymanpaşa / Tekirdağ (temsili)',
+            mapsQuery: 'Altinova Mahallesi Suleymanpasa Tekirdag',
+            phone: '0282 264 00 55',
+            hours: '09:00 – 01:00',
+            recommended: false,
+            rating: 8.6,
+            reviewCount: 28,
+            mapPos: { x: 40, y: 78 },
+            amenities: ['Duş', 'Soyunma Odası', 'Otopark', 'Kredi Kartı', 'Mescit'],
+            images: [IMG_POOL.e, IMG_POOL.c, IMG_POOL.b],
+            pitches: [
+              { id: 'alt-1', name: 'Kapalı Saha · 7v7', type: 'Kapalı', format: '7v7', size: '40×20m', grass: '55mm Çim', dayPrice: 1600, primePrice: 2150, nightPrice: 1850 }
+            ]
+          }
+        ],
+        bookings: [
+          {
+            id: 'SM-2026-1042', venueId: 'class-hali-saha', pitchId: 'class-1', userId: 'u-member',
+            userName: 'Emre K.', date: today, time: '20:00', price: 2300, splitCount: 14,
+            extras: ['Yelek Takımı'], payment: 'Sahada Nakit / Kart', note: 'Yedek top rica ediyoruz.',
+            status: 'confirmed', createdAt: new Date(Date.now() - 7200000).toISOString()
+          },
+          {
+            id: 'SM-2026-1043', venueId: 'er-ba-arena', pitchId: 'erba-1', userId: 'u-member',
+            userName: 'Emre K.', date: tomorrow, time: '21:00', price: 2450, splitCount: 14,
+            extras: ['Maç Kamerası Linki'], payment: 'Kapora / Havale Talebi', note: '',
+            status: 'pending', createdAt: new Date(Date.now() - 3600000).toISOString()
+          },
+          {
+            id: 'SM-2026-1019', venueId: 'degirmenalti-bahce', pitchId: 'deg-1', userId: 'u-member',
+            userName: 'Emre K.', date: yesterday, time: '22:00', price: 1950, splitCount: 14,
+            extras: [], payment: 'Sahada Nakit / Kart', note: '',
+            status: 'confirmed', createdAt: new Date(Date.now() - 172800000).toISOString()
+          },
+          {
+            id: 'SM-2026-1050', venueId: 'class-hali-saha', pitchId: 'class-1', userId: 'u-2',
+            userName: 'Mertcan A.', date: today, time: '19:00', price: 2300, splitCount: 14,
+            extras: [], payment: 'Sahada Nakit / Kart', note: '',
+            status: 'confirmed', createdAt: new Date().toISOString()
+          }
+        ],
+        maintSlots: [
+          { venueId: 'altinova-kapali', pitchId: 'alt-1', date: today, time: '15:00' }
+        ],
+        listings: [
+          {
+            id: 'lst-1', type: 'player', level: 'Orta', title: 'Akşamki 7v7 maça 1 kaleci ve 1 sol bek',
+            venueId: 'class-hali-saha', date: today, time: '21:00', pricePerPerson: 165,
+            format: '7v7', positions: ['Kaleci', 'Defans'], totalSpots: 14, filledSpots: 12,
+            ownerName: 'Mertcan A.', ownerMatches: 8, postedAgo: '14 dk önce', ageGroup: 'Genel',
+            phoneHidden: '0533 000 22 33', note: 'Sert oyuna gerek yok, keyifli ve tempolu maç.', status: 'open', joined: false
+          },
+          {
+            id: 'lst-2', type: 'opponent', level: 'Rekabetçi', title: 'Değirmenaltı açık sahaya 7v7 rakip takım',
+            venueId: 'degirmenalti-bahce', date: today, time: '22:00', pricePerPerson: 140,
+            format: '7v7', positions: ['Fark etmez'], totalSpots: 14, filledSpots: 7,
+            ownerName: 'Oğuzhan D.', ownerMatches: 12, postedAgo: '38 dk önce', ageGroup: 'Üniversite',
+            phoneHidden: '0535 000 44 55', note: 'Saha ücreti yarı yarıya paylaşılır.', status: 'open', joined: false
+          },
+          {
+            id: 'lst-3', type: 'player', level: 'Eğlence', title: 'Er-Ba Arena maçına 2 orta saha oyuncusu',
+            venueId: 'er-ba-arena', date: tomorrow, time: '20:00', pricePerPerson: 175,
+            format: '7v7', positions: ['Orta Saha'], totalSpots: 14, filledSpots: 12,
+            ownerName: 'Berkay T.', ownerMatches: 5, postedAgo: '1 saat önce', ageGroup: '+30',
+            phoneHidden: '0536 000 66 77', note: 'Her hafta aynı saatte oynayan düzenli ekip.', status: 'open', joined: false
+          },
+          {
+            id: 'lst-4', type: 'player', level: 'Orta', title: 'Altınova kapalı sahaya acil kaleci',
+            venueId: 'altinova-kapali', date: today, time: '20:00', pricePerPerson: 0,
+            format: '7v7', positions: ['Kaleci'], totalSpots: 14, filledSpots: 13,
+            ownerName: 'Furkan Y.', ownerMatches: 10, postedAgo: '2 saat önce', ageGroup: 'Genel',
+            phoneHidden: '0537 000 88 99', note: 'Kaleciden saha ücreti alınmayacak.', status: 'open', joined: false
+          }
+        ],
+        reviews: [
+          {
+            id: 'rev-1', venueId: 'class-hali-saha', author: 'Caner B.', date: '18 Ara 2026', rating: 9,
+            scores: { zemin: 9, aydinlatma: 9, temizlik: 9, ilgi: 9 },
+            text: 'Kapalı sahanın zemini oldukça yumuşak, yağmurlu akşamda sorunsuz oynadık. Duşlar temiz ve sıcak su vardı.',
+            reply: 'Teşekkür ederiz Caner Bey, sonraki maçınızda tekrar bekleriz.'
+          },
+          {
+            id: 'rev-2', venueId: 'er-ba-arena', author: 'Berkay T.', date: '12 Ara 2026', rating: 10,
+            scores: { zemin: 10, aydinlatma: 9, temizlik: 9, ilgi: 10 },
+            text: 'Aydınlatma ve tribün düzeni Süleymanpaşa standartlarının üzerinde. Kamera kaydını ertesi gün paylaştılar.',
+            reply: ''
+          },
+          {
+            id: 'rev-3', venueId: 'degirmenalti-bahce', author: 'Oğuzhan D.', date: '09 Ara 2026', rating: 8,
+            scores: { zemin: 8, aydinlatma: 8, temizlik: 8, ilgi: 9 },
+            text: 'Kampüse yakın olduğu için sık tercih ediyoruz. Park alanı rahat.',
+            reply: ''
+          }
+        ],
+        applications: []
+      };
+    };
+
+    const DataStore = {
+      data: null,
+      init() {
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          this.data = raw ? JSON.parse(raw) : seedData();
+        } catch (e) {
+          this.data = seedData();
+        }
+        this.save();
+        document.documentElement.setAttribute('data-theme', this.data.theme || 'light');
+      },
+      save() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(this.data)); } catch (e) {}
+      },
+      reset() {
+        this.data = seedData();
+        this.save();
+        document.documentElement.setAttribute('data-theme', 'light');
+      },
+      getCurrentUser() {
+        return this.data.users.find(u => u.id === this.data.sessionUserId) || null;
+      },
+      getVenue(id) {
+        return this.data.venues.find(v => v.id === id) || null;
+      },
+      getPitchPrice(pitch, time) {
+        const h = parseInt(time.split(':')[0], 10);
+        if (h >= 12 && h < 18) return pitch.dayPrice;
+        if (h >= 18 && h < 23) return pitch.primePrice;
+        return pitch.nightPrice;
+      },
+      getSlotStatus(venueId, pitchId, date, time) {
+        const isMaint = this.data.maintSlots.some(m => m.venueId === venueId && m.pitchId === pitchId && m.date === date && m.time === time);
+        if (isMaint) return 'maint';
+        const booking = this.data.bookings.find(b => b.venueId === venueId && b.pitchId === pitchId && b.date === date && b.time === time && b.status !== 'cancelled');
+        if (booking) return booking.status;
+        return 'free';
+      }
+    };
+
+    /* ==========================================================================
+       3. UI YARDIMCILARI (TOAST, MODAL, DROPDOWN, TEMA, LIGHTBOX)
+       ========================================================================== */
+    const UI = {
+      toast(msg, type = 'info') {
+        const wrap = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        const ico = type === 'success' ? 'check' : type === 'error' ? 'x' : 'shield';
+        el.innerHTML = `${icon(ico, 16)}<span>${escapeHtml(msg)}</span>`;
+        wrap.appendChild(el);
+        setTimeout(() => el.remove(), 3400);
+      },
+      openModal(html, wide = false) {
+        const box = document.getElementById('modalBox');
+        box.className = 'modal-box' + (wide ? ' wide' : '');
+        box.innerHTML = html;
+        document.getElementById('modalBackdrop').classList.add('open');
+      },
+      closeModal() {
+        document.getElementById('modalBackdrop').classList.remove('open');
+      },
+      toggleDropdown(id, ev) {
+        if (ev) ev.stopPropagation();
+        const el = document.getElementById(id);
+        const wasOpen = el.classList.contains('open');
+        this.closeDropdowns();
+        if (!wasOpen) el.classList.add('open');
+      },
+      closeDropdowns() {
+        document.querySelectorAll('.dropdown-menu.open').forEach(m => m.classList.remove('open'));
+      },
+      toggleTheme() {
+        DataStore.data.theme = DataStore.data.theme === 'dark' ? 'light' : 'dark';
+        DataStore.save();
+        document.documentElement.setAttribute('data-theme', DataStore.data.theme);
+        this.renderHeader();
+      },
+      renderStaticIcons() {
+        document.querySelectorAll('[data-icon]').forEach(el => {
+          el.innerHTML = icon(el.dataset.icon, el.dataset.size || 18);
+        });
+      },
+      renderHeader() {
+        const isDark = DataStore.data.theme === 'dark';
+        document.getElementById('themeIcon').innerHTML = icon(isDark ? 'sun' : 'moon');
+        const favCount = DataStore.data.favorites.length;
+        const badge = document.getElementById('favBadge');
+        badge.style.display = favCount ? 'inline-flex' : 'none';
+        badge.textContent = favCount;
+
+        const user = DataStore.getCurrentUser();
+        const slot = document.getElementById('authHeaderSlot');
+        if (!user) {
+          slot.innerHTML = `<button class="btn btn-primary btn-sm" onclick="UI.openAuthModal()">Giriş Yap</button>`;
+        } else {
+          const initial = escapeHtml(user.name.charAt(0).toUpperCase());
+          slot.innerHTML = `
+            <div class="dropdown-wrap">
+              <button class="avatar-btn" onclick="UI.toggleDropdown('userMenu', event)">
+                <span class="avatar-circle">${initial}</span>
+                <span class="hide-mobile">${escapeHtml(user.name)}</span>
+                ${icon('chevronDown', 14)}
+              </button>
+              <div id="userMenu" class="dropdown-menu">
+                <a href="#/maclarim" class="dropdown-item" onclick="UI.closeDropdowns()"><span>Rezervasyonlarım</span>${icon('calendar', 15)}</a>
+                <a href="#/maclarim?tab=favs" class="dropdown-item" onclick="UI.closeDropdowns()"><span>Favorilerim</span>${icon('heart', 15)}</a>
+                <a href="#/profil" class="dropdown-item" onclick="UI.closeDropdowns()"><span>Profilim & Oyuncu Kartım</span>${icon('user', 15)}</a>
+                ${user.role === 'admin' ? `<div class="dropdown-sep"></div><a href="#/admin" class="dropdown-item" onclick="UI.closeDropdowns()"><span>Admin Paneli</span>${icon('barChart', 15)}</a>` : ''}
+                <div class="dropdown-sep"></div>
+                <button class="dropdown-item" onclick="Auth.logout()"><span>Çıkış Yap</span>${icon('logOut', 15)}</button>
+              </div>
+            </div>
+          `;
+        }
+      },
+      openAuthModal(mode = 'login', onAfter = null) {
+        this._afterAuth = onAfter;
+        const isReg = mode === 'register';
+        const isForgot = mode === 'forgot';
+        this.openModal(`
+          <div class="auth-split">
+            <div class="auth-brand">
+              <div>
+                <div class="eyebrow">SAHADAMAÇ</div>
+                <h3 style="font-size:1.35rem;margin-bottom:10px;">Süleymanpaşa halı saha rehberi</h3>
+                <p style="font-size:0.88rem;color:var(--text-2);">Rezervasyon talebi gönder, favori tesislerini sakla ve maç panosunda eksik oyuncu ilanı aç.</p>
+              </div>
+              <div style="font-size:0.78rem;color:var(--text-muted);">Tüm veriler tarayıcında yerel olarak saklanır.</div>
+            </div>
+            <div class="modal-body">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+                <h3 style="font-size:1.15rem;">${isForgot ? 'Şifre Sıfırlama' : isReg ? 'Kayıt Ol' : 'Giriş Yap'}</h3>
+                <button class="btn btn-ghost btn-icon" onclick="UI.closeModal()">${icon('x')}</button>
+              </div>
+              ${isForgot ? `
+                <form onsubmit="event.preventDefault();UI.toast('Sıfırlama bağlantısı gönderildi (temsili).','success');UI.closeModal();">
+                  <div class="field" style="margin-bottom:14px;"><label>E-posta</label><input class="input" type="email" required placeholder="ad@ornek.com"></div>
+                  <button class="btn btn-primary btn-block" type="submit">Bağlantı Gönder</button>
+                </form>
+                <button class="btn btn-ghost btn-sm" style="margin-top:10px;" onclick="UI.openAuthModal('login')">Giriş ekranına dön</button>
+              ` : `
+                <form onsubmit="Auth.submit(event, '${mode}')">
+                  ${isReg ? `<div class="field" style="margin-bottom:12px;"><label>Ad Soyad</label><input id="authName" class="input" required placeholder="Örn. Emre K."></div>` : ''}
+                  <div class="field" style="margin-bottom:12px;"><label>E-posta</label><input id="authEmail" class="input" type="email" required placeholder="emre@sahadamac.example"></div>
+                  <div class="field" style="margin-bottom:12px;"><label>Şifre</label><input id="authPass" class="input" type="password" required minlength="4" placeholder="En az 4 karakter"></div>
+                  <div id="authErr" style="color:var(--danger);font-size:0.83rem;margin-bottom:10px;"></div>
+                  <button class="btn btn-primary btn-block" type="submit">${isReg ? 'Hesap Oluştur' : 'Giriş Yap'}</button>
+                </form>
+                <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:0.83rem;">
+                  <button style="color:var(--brand);font-weight:600;" onclick="UI.openAuthModal('${isReg ? 'login' : 'register'}')">${isReg ? 'Zaten hesabım var' : 'Yeni hesap aç'}</button>
+                  ${!isReg ? `<button style="color:var(--text-muted);" onclick="UI.openAuthModal('forgot')">Şifremi unuttum</button>` : ''}
+                </div>
+                <div class="divider" style="margin:16px 0;"></div>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <button class="btn btn-secondary btn-sm btn-block" onclick="Auth.demoLogin('u-member')">Örnek Üye Olarak Dene (Emre K.)</button>
+                  <button class="btn btn-secondary btn-sm btn-block" onclick="Auth.demoLogin('u-admin')">Örnek Yönetici Olarak Dene (Tolga S.)</button>
+                </div>
+              `}
+            </div>
+          </div>
+        `, true);
+      },
+      openCmdPalette() {
+        this.openModal(`
+          <div class="modal-head">
+            <div style="display:flex;align-items:center;gap:8px;flex:1;">
+              ${icon('search', 18)}
+              <input id="cmdInput" class="input" style="border:none;background:transparent;box-shadow:none;" placeholder="Tesis, mahalle veya sayfa ara..." oninput="UI.filterCmd(this.value)" autofocus>
+            </div>
+            <button class="btn btn-ghost btn-icon" onclick="UI.closeModal()">${icon('x')}</button>
+          </div>
+          <div id="cmdResults" class="modal-body" style="padding:8px;"></div>
+        `);
+        this.filterCmd('');
+      },
+      filterCmd(q) {
+        const s = q.trim().toLowerCase();
+        const links = [
+          { label: 'Keşfet (Ana Sayfa)', sub: 'Sayfa', href: '#/' },
+          { label: 'Halı Sahalar Dizini', sub: 'Sayfa', href: '#/sahalar' },
+          { label: 'Maç Panosu & İlanlar', sub: 'Sayfa', href: '#/mac-panosu' },
+          { label: 'Rezervasyonlarım', sub: 'Sayfa', href: '#/maclarim' },
+          { label: 'Tesisini Ekle', sub: 'Başvuru', href: '#/tesis-ekle' },
+          ...DataStore.data.venues.map(v => ({ label: v.name, sub: `${v.neighborhood} Mah.`, href: `#/saha/${v.id}` }))
+        ].filter(item => !s || item.label.toLowerCase().includes(s) || item.sub.toLowerCase().includes(s));
+
+        document.getElementById('cmdResults').innerHTML = links.length
+          ? links.map(l => `<a href="${l.href}" class="dropdown-item" onclick="UI.closeModal()"><span>${escapeHtml(l.label)}</span><span class="badge badge-neutral">${escapeHtml(l.sub)}</span></a>`).join('')
+          : `<div style="padding:18px;text-align:center;color:var(--text-muted);font-size:0.88rem;">Sonuç bulunamadı.</div>`;
+      },
+      openInfoModal(topic) {
+        const map = {
+          hakkimizda: { t: 'Hakkımızda', b: 'SahadaMaç, Tekirdağ Süleymanpaşa bölgesindeki halı sahaları, anlık boş saatleri ve eksik oyuncu ilanlarını düzenli bir yapıda sunan yerel bir spor platformu arayüzüdür. Tüm tesis bilgileri temsili örnek veridir.' },
+          sss: { t: 'Sık Sorulanlar', b: 'Rezervasyon talepleri tesis onayı sonrası kesinleşir. Maç saatinden 6 saat öncesine kadar ücretsiz iptal yapılabilir. Yağışlı havalarda açık saha rezervasyonları tesis uygunluğuna göre ileri tarihe alınır.' },
+          iletisim: { t: 'İletişim', b: 'Öneri ve tesis kayıt talepleriniz için "Tesisini Ekle" formunu kullanabilirsiniz. İletişim e-posta (temsili): iletisim@sahadamac.example' },
+          kvkk: { t: 'KVKK Aydınlatma', b: 'Bu uygulama tamamen tarayıcınızdaki localStorage üzerinde çalışır; girilen veriler herhangi bir dış sunucuya aktarılmaz.' },
+          kosullar: { t: 'Kullanım Koşulları', b: 'Listelenen fiyatlar, saatler, telefon numaraları ve yorumlar temsili örnek verilerdir. Gerçek rezervasyon ve ödeme işlemi gerçekleştirilmez.' }
+        };
+        const info = map[topic] || map.hakkimizda;
+        this.openModal(`
+          <div class="modal-head"><h3>${info.t}</h3><button class="btn btn-ghost btn-icon" onclick="UI.closeModal()">${icon('x')}</button></div>
+          <div class="modal-body"><p style="color:var(--text-2);line-height:1.65;">${info.b}</p></div>
+          <div class="modal-foot"><button class="btn btn-primary btn-sm" onclick="UI.closeModal()">Kapat</button></div>
+        `);
+      },
+      openLightbox(venueId, index = 0) {
+        const v = DataStore.getVenue(venueId);
+        if (!v) return;
+        this._lb = { images: v.images, index };
+        const render = () => {
+          const src = this._lb.images[this._lb.index];
+          this.openModal(`
+            <div class="modal-head">
+              <span class="mono" style="font-size:0.85rem;">${this._lb.index + 1} / ${this._lb.images.length} · ${escapeHtml(v.name)}</span>
+              <button class="btn btn-ghost btn-icon" onclick="UI.closeModal()">${icon('x')}</button>
+            </div>
+            <div style="position:relative;background:#111513;">
+              <img src="${escapeHtml(src)}" onerror="this.src='${FALLBACK_SVG}'" style="width:100%;max-height:68dvh;object-fit:contain;margin:0 auto;">
+              <button class="btn btn-secondary btn-icon" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);" onclick="UI._lbMove(-1)">${icon('chevronLeft')}</button>
+              <button class="btn btn-secondary btn-icon" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);" onclick="UI._lbMove(1)">${icon('chevronRight')}</button>
+            </div>
+          `, true);
+        };
+        this._lbMove = (d) => {
+          this._lb.index = (this._lb.index + d + this._lb.images.length) % this._lb.images.length;
+          render();
+        };
+        render();
+      }
+    };
+
+    const Auth = {
+      demoLogin(userId) {
+        DataStore.data.sessionUserId = userId;
+        DataStore.save();
+        UI.renderHeader();
+        UI.closeModal();
+        const u = DataStore.getCurrentUser();
+        UI.toast(`${u.name} olarak giriş yapıldı.`, 'success');
+        if (UI._afterAuth) { const fn = UI._afterAuth; UI._afterAuth = null; fn(); } else Router.render();
+      },
+      submit(ev, mode) {
+        ev.preventDefault();
+        const email = document.getElementById('authEmail').value.trim().toLowerCase();
+        const pass = document.getElementById('authPass').value;
+        const err = document.getElementById('authErr');
+        if (mode === 'register') {
+          const name = document.getElementById('authName').value.trim();
+          if (DataStore.data.users.some(u => u.email === email)) {
+            err.textContent = 'Bu e-posta adresi zaten kayıtlı.'; return;
+          }
+          const newUser = {
+            id: 'u-' + Date.now(), name, email, role: 'member', phone: '0530 000 00 00',
+            hood: 'Süleymanpaşa', password: pass,
+            playerCard: { position: 'Orta Saha', foot: 'Sağ', level: 'Orta', hours: '20:00 – 23:00', note: '' }
+          };
+          DataStore.data.users.push(newUser);
+          DataStore.data.sessionUserId = newUser.id;
+          DataStore.save();
+          UI.renderHeader();
+          UI.closeModal();
+          UI.toast('Hesabınız oluşturuldu.', 'success');
+          if (UI._afterAuth) { const fn = UI._afterAuth; UI._afterAuth = null; fn(); } else Router.render();
+        } else {
+          const user = DataStore.data.users.find(u => u.email === email && u.password === pass);
+          if (!user) { err.textContent = 'E-posta veya şifre hatalı.'; return; }
+          DataStore.data.sessionUserId = user.id;
+          DataStore.save();
+          UI.renderHeader();
+          UI.closeModal();
+          UI.toast(`Hoş geldin, ${user.name}.`, 'success');
+          if (UI._afterAuth) { const fn = UI._afterAuth; UI._afterAuth = null; fn(); } else Router.render();
+        }
+      },
+      logout() {
+        DataStore.data.sessionUserId = null;
+        DataStore.save();
+        UI.closeDropdowns();
+        UI.renderHeader();
+        UI.toast('Çıkış yapıldı.');
+        Router.render();
+      }
+    };
+
+    const toggleFavorite = (venueId, ev) => {
+      if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+      const favs = DataStore.data.favorites;
+      const idx = favs.indexOf(venueId);
+      if (idx >= 0) { favs.splice(idx, 1); UI.toast('Favorilerden çıkarıldı.'); }
+      else { favs.push(venueId); UI.toast('Favorilere eklendi.', 'success'); }
+      DataStore.save();
+      UI.renderHeader();
+      Router.render();
+    };
+
+    /* ==========================================================================
+       4. SAYFA 1: KEŞFET (ANA SAYFA)
+       ========================================================================== */
+    const Pages = {
+      home() {
+        const today = getDaysFromToday(1)[0].iso;
+        const venues = DataStore.data.venues;
+        const recommended = venues.filter(v => v.recommended);
+        const quickHours = ['19:00', '20:00', '21:00', '22:00'];
+        const hoods = ['Değirmenaltı', 'Hürriyet', 'Altınova', 'Aydoğdu'];
+
+        const faqs = [
+          { q: 'Rezervasyon nasıl kesinleşir?', a: 'Saat seçip talep gönderdikten sonra tesis yöneticisi onay verdiğinde durum "Onaylandı" olur ve rezervasyon kodun aktifleşir.' },
+          { q: 'İptal ve değişiklik süresi nedir?', a: 'Temsili kural olarak maç başlangıç saatinden 6 saat öncesine kadar ücretsiz iptal yapılabilir; iptal edilen saat matriste tekrar boş görünür.' },
+          { q: 'Yağmurlu havalarda açık saha ne olur?', a: 'Hava muhalefeti durumunda tesisle iletişime geçerek uygun bir kapalı sahaya veya ileri bir tarihe aktarım talep edebilirsin.' },
+          { q: 'Ayakkabı ve eldiven kiralama var mı?', a: 'Birçok tesiste halı saha ayakkabısı kiralama hizmeti bulunur; tesis kartındaki olanak etiketlerinden kontrol edebilirsin.' }
+        ];
+
+        return `
+          <section class="hero-section">
+            <svg class="hero-watermark" viewBox="0 0 600 400" fill="none" aria-hidden="true">
+              <rect x="20" y="20" width="560" height="360" rx="18" stroke="currentColor" stroke-width="3"/>
+              <line x1="300" y1="20" x2="300" y2="380" stroke="currentColor" stroke-width="3"/>
+              <circle cx="300" cy="200" r="64" stroke="currentColor" stroke-width="3"/>
+            </svg>
+            <div class="container hero-grid">
+              <div>
+                <div class="eyebrow">${icon('mapPin', 14)}<span>TEKİRDAĞ · SÜLEYMANPAŞA</span></div>
+                <h1 class="hero-title">Süleymanpaşa'da bu akşam boş saha bul, ekibi kur.</h1>
+                <p class="hero-sub">Mahallene göre tesisleri karşılaştır, açık/kapalı saha fiyatlarını gör, saatini seçip talep gönder.</p>
+
+                <form class="search-bar" onsubmit="event.preventDefault(); Pages.runHeroSearch();">
+                  <input id="heroQ" class="input search-main" placeholder="Mahalle veya tesis adı yaz (Değirmenaltı, Class, Aydoğdu...)">
+                  <input id="heroDate" class="input" type="date" value="${today}">
+                  <select id="heroTime" class="select">
+                    <option value="">Saat: Tümü</option>
+                    <option value="day">Gündüz (12-18)</option>
+                    <option value="prime">Akşam (18-23)</option>
+                    <option value="night">Gece (23-01)</option>
+                  </select>
+                  <select id="heroType" class="select">
+                    <option value="">Tip: Tümü</option>
+                    <option value="Kapalı">Kapalı</option>
+                    <option value="Açık">Açık</option>
+                  </select>
+                  <button class="btn btn-primary search-submit" type="submit">Müsait Saha Bul</button>
+                </form>
+
+                <div class="chip-row">
+                  <span style="font-size:0.8rem;color:var(--text-muted);font-weight:600;">Mahalle:</span>
+                  ${hoods.map(h => `<a href="#/sahalar?mahalle=${encodeURIComponent(h)}" class="chip">${h}</a>`).join('')}
+                  <a href="#/sahalar" class="chip active">Tümü</a>
+                </div>
+              </div>
+
+              <div>
+                <div class="board-card">
+                  <div class="board-head">
+                    <h3>Bu Akşamın Açık Saatleri Panosu</h3>
+                    <span class="mono" style="font-size:0.75rem;color:var(--text-muted);">Bugün</span>
+                  </div>
+                  <div class="board-list">
+                    ${venues.slice(0, 4).map(v => {
+                      const p = v.pitches[0];
+                      return `
+                        <div class="board-row">
+                          <div class="board-meta">
+                            <a href="#/saha/${v.id}" class="board-name">${escapeHtml(v.name)}</a>
+                            <div class="board-sub">
+                              <span>${escapeHtml(v.neighborhood)}</span>
+                              <span class="badge badge-neutral" style="padding:1px 6px;font-size:0.7rem;">${p.type}</span>
+                            </div>
+                          </div>
+                          <div class="mini-slots">
+                            ${quickHours.map(h => {
+                              const st = DataStore.getSlotStatus(v.id, p.id, today, h);
+                              return st === 'free'
+                                ? `<a href="#/saha/${v.id}?date=${today}&time=${h}&pitch=${p.id}" class="slot-pill">${h}</a>`
+                                : `<span class="slot-pill booked" title="Dolu">${h}</span>`;
+                            }).join('')}
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+                <div class="hero-photo">
+                  <img src="${IMG_POOL.a}" onerror="this.src='${FALLBACK_SVG}'" alt="Süleymanpaşa halı saha görünümü" loading="lazy">
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="container">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">Öne Çıkan Tesisler</h2>
+                  <p class="section-desc">Süleymanpaşa genelinde yüksek puanlı açık ve kapalı sahalar.</p>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <button class="btn btn-secondary btn-icon" onclick="document.getElementById('featTrack').scrollBy({left:-320,behavior:'smooth'})" aria-label="Geri">${icon('chevronLeft')}</button>
+                  <button class="btn btn-secondary btn-icon" onclick="document.getElementById('featTrack').scrollBy({left:320,behavior:'smooth'})" aria-label="İleri">${icon('chevronRight')}</button>
+                  <a href="#/sahalar" class="btn btn-ghost btn-sm">Tümünü gör</a>
+                </div>
+              </div>
+              <div id="featTrack" class="carousel-track">
+                ${venues.map(v => {
+                  const minPrice = Math.min(...v.pitches.map(p => p.dayPrice));
+                  const isFav = DataStore.data.favorites.includes(v.id);
+                  const firstFree = ['19:00','20:00','21:00','22:00','23:00'].find(h => DataStore.getSlotStatus(v.id, v.pitches[0].id, today, h) === 'free') || '23:00';
+                  return `
+                    <article class="card card-hover venue-mini-card">
+                      <div class="venue-mini-media">
+                        <a href="#/saha/${v.id}">
+                          <img src="${escapeHtml(v.images[0])}" onerror="this.src='${FALLBACK_SVG}'" alt="${escapeHtml(v.name)}" loading="lazy">
+                        </a>
+                        <div class="media-top-left">
+                          <span class="badge" style="background:rgba(20,26,23,0.8);color:#fff;">${v.pitches[0].type}</span>
+                        </div>
+                        <button class="media-fav ${isFav ? 'active' : ''}" onclick="toggleFavorite('${v.id}', event)" aria-label="Favori">
+                          ${icon('heart', 16)}
+                        </button>
+                      </div>
+                      <div class="venue-mini-body">
+                        <div class="venue-mini-top">
+                          <div>
+                            <a href="#/saha/${v.id}" style="font-weight:700;font-size:0.98rem;">${escapeHtml(v.name)}</a>
+                            <div style="font-size:0.8rem;color:var(--text-muted);">${escapeHtml(v.neighborhood)} Mah.</div>
+                          </div>
+                          <span class="rating-pill">${v.rating.toFixed(1)}</span>
+                        </div>
+                        <div class="venue-mini-foot">
+                          <span class="mono" style="font-weight:600;">${formatMoney(minPrice)} <small style="font-family:var(--font-body);color:var(--text-muted);font-weight:400;">/ saatten</small></span>
+                          <span style="font-size:0.78rem;color:var(--brand);font-weight:600;">Sonraki boş: ${firstFree}</span>
+                        </div>
+                      </div>
+                    </article>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </section>
+
+          <section class="section section-alt">
+            <div class="container">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">Bu Akşam Eksik Oyuncu & Rakip Panosu</h2>
+                  <p class="section-desc">Kadroya oyuncu veya maça rakip takım arayan güncel ilanlar.</p>
+                </div>
+                <a href="#/mac-panosu" class="btn btn-secondary btn-sm">Tüm ilanları gör</a>
+              </div>
+              <div class="split-bulletin">
+                <div class="bulletin-list">
+                  ${DataStore.data.listings.slice(0, 4).map(l => {
+                    const v = DataStore.getVenue(l.venueId);
+                    return `
+                      <div class="bulletin-item" onclick="location.hash='#/mac-panosu'">
+                        <div class="bulletin-time">${l.time}</div>
+                        <div style="min-width:0;">
+                          <div style="font-weight:700;font-size:0.94rem;">${escapeHtml(l.title)}</div>
+                          <div style="font-size:0.82rem;color:var(--text-muted);margin-top:2px;">
+                            ${escapeHtml(v ? v.name : '')} · ${l.filledSpots}/${l.totalSpots} dolu · ${l.pricePerPerson ? formatMoney(l.pricePerPerson) : 'Ücretsiz'}
+                          </div>
+                        </div>
+                        <span class="badge ${l.type === 'opponent' ? 'badge-info' : 'badge-brand'}">${l.type === 'opponent' ? 'Rakip' : l.positions[0]}</span>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+                <div class="cta-box">
+                  <span class="badge badge-amber" style="align-self:flex-start;">Maç Panosu</span>
+                  <h3 style="font-size:1.35rem;">Kadro eksik mi? İlan aç, 3 adımda tamamla.</h3>
+                  <p style="font-size:0.9rem;color:var(--text-2);">Kaleci, defans veya rakip takım ihtiyacını tarih, saat ve kişi başı ücretle birlikte yayınla.</p>
+                  <button class="btn btn-primary" onclick="Pages.openNewListingModal()">${icon('plus', 16)}<span>Yeni İlan Aç</span></button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="container">
+              <div class="section-head"><h2 class="section-title">Nasıl Çalışır</h2></div>
+              <div class="steps-row">
+                <div class="step-item">
+                  <span class="step-num">01</span>
+                  <h3>Mahalle ve saha seç</h3>
+                  <p>Açık/kapalı saha tipine, zemine, olanaklara ve saatlik tarifeye göre Süleymanpaşa tesislerini karşılaştır.</p>
+                </div>
+                <div class="step-item">
+                  <span class="step-num">02</span>
+                  <h3>Anlık saati işaretle</h3>
+                  <p>7 günlük doluluk matrisinden boş saati seç, kişi sayısına göre ücreti böl ve rezervasyon talebi gönder.</p>
+                </div>
+                <div class="step-item">
+                  <span class="step-num">03</span>
+                  <h3>Ekibi kur ve maça çık</h3>
+                  <p>Kadro eksikse rezervasyonunu doğrudan Maç Panosu'nda ilan olarak paylaş, dijital maç biletini ekiple gönder.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section section-alt">
+            <div class="container duo-grid">
+              <div>
+                <h2 class="section-title" style="margin-bottom:14px;">Mahallelere Göre Keşfet</h2>
+                <div class="hood-list">
+                  ${hoods.map(h => {
+                    const cnt = venues.filter(v => v.neighborhood === h).length;
+                    return `<a href="#/sahalar?mahalle=${encodeURIComponent(h)}" class="hood-row"><span>${h} Mah.</span><span class="mono" style="font-size:0.82rem;color:var(--text-muted);">${cnt} tesis</span></a>`;
+                  }).join('')}
+                </div>
+              </div>
+              <div>
+                <h2 class="section-title" style="margin-bottom:14px;">Sık Sorulanlar</h2>
+                <div class="accordion">
+                  ${faqs.map((f, i) => `
+                    <div class="acc-item ${i === 0 ? 'open' : ''}">
+                      <button class="acc-trigger" onclick="this.parentElement.classList.toggle('open')">
+                        <span>${escapeHtml(f.q)}</span>
+                        <span class="acc-chevron">${icon('chevronDown', 16)}</span>
+                      </button>
+                      <div class="acc-body">${escapeHtml(f.a)}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      },
+      runHeroSearch() {
+        const q = document.getElementById('heroQ').value.trim();
+        const type = document.getElementById('heroType').value;
+        const params = new URLSearchParams();
+        if (q) params.set('q', q);
+        if (type) params.set('tip', type);
+        location.hash = '#/sahalar' + (params.toString() ? '?' + params.toString() : '');
+      },
+
+      /* ======================================================================
+         SAYFA 2: HALI SAHALAR DİZİNİ & BÖLÜNMÜŞ HARİTA
+         ====================================================================== */
+      dirState: { q: '', hoods: [], type: '', maxPrice: 3000, format: '', amenities: [], minRating: 0, onlyFreeToday: false, sort: 'recommended', mapMode: false, hoveredId: null, selectedPin: null },
+
+      venues(query) {
+        if (query.get('mahalle')) this.dirState.hoods = [query.get('mahalle')];
+        if (query.get('q') !== null) this.dirState.q = query.get('q') || '';
+        if (query.get('tip') !== null) this.dirState.type = query.get('tip') || '';
+
+        const s = this.dirState;
+        const today = getDaysFromToday(1)[0].iso;
+        const allHoods = ['Değirmenaltı', 'Hürriyet', 'Altınova', 'Aydoğdu'];
+        const allAmenities = ['Duş', 'Soyunma Odası', 'Otopark', 'Maç Kamerası', 'Kafeterya', 'Kredi Kartı', 'Ayakkabı Kiralama', 'Tribün'];
+
+        let list = DataStore.data.venues.filter(v => {
+          if (s.q && !v.name.toLowerCase().includes(s.q.toLowerCase()) && !v.neighborhood.toLowerCase().includes(s.q.toLowerCase())) return false;
+          if (s.hoods.length && !s.hoods.includes(v.neighborhood)) return false;
+          if (s.type && !v.pitches.some(p => p.type === s.type)) return false;
+          if (s.format && !v.pitches.some(p => p.format === s.format)) return false;
+          if (Math.min(...v.pitches.map(p => p.dayPrice)) > s.maxPrice) return false;
+          if (s.minRating && v.rating < s.minRating) return false;
+          if (s.amenities.length && !s.amenities.every(a => v.amenities.includes(a))) return false;
+          if (s.onlyFreeToday && !['19:00','20:00','21:00','22:00'].some(h => DataStore.getSlotStatus(v.id, v.pitches[0].id, today, h) === 'free')) return false;
+          return true;
+        });
+
+        if (s.sort === 'rating') list.sort((a, b) => b.rating - a.rating);
+        else if (s.sort === 'price_asc') list.sort((a, b) => Math.min(...a.pitches.map(p => p.dayPrice)) - Math.min(...b.pitches.map(p => p.dayPrice)));
+        else if (s.sort === 'price_desc') list.sort((a, b) => Math.max(...b.pitches.map(p => p.primePrice)) - Math.max(...a.pitches.map(p => p.primePrice)));
+        else if (s.sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name, 'tr'));
+        else list.sort((a, b) => (b.recommended ? 1 : 0) - (a.recommended ? 1 : 0));
+
+        const activeCount = s.hoods.length + s.amenities.length + (s.type ? 1 : 0) + (s.format ? 1 : 0) + (s.minRating ? 1 : 0) + (s.onlyFreeToday ? 1 : 0);
+
+        return `
+          <div class="dir-toolbar">
+            <div class="container dir-toolbar-inner">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <input class="input" style="width:240px;" placeholder="Tesis veya mahalle ara..." value="${escapeHtml(s.q)}" oninput="Pages.dirState.q=this.value;Router.render();">
+                <button class="btn btn-secondary btn-sm" onclick="document.getElementById('filterSidebar').classList.toggle('mobile-open')">
+                  ${icon('filter', 15)}<span>Filtreler${activeCount ? ` (${activeCount})` : ''}</span>
+                </button>
+                ${activeCount || s.q ? `<button class="btn btn-ghost btn-sm" onclick="Pages.resetDirFilters()">Filtreleri Temizle</button>` : ''}
+              </div>
+              <div class="dir-controls">
+                <span style="font-size:0.84rem;color:var(--text-muted);">${list.length} tesis</span>
+                <select class="select" style="width:auto;" onchange="Pages.dirState.sort=this.value;Router.render();">
+                  <option value="recommended" ${s.sort==='recommended'?'selected':''}>Sırala: Önerilen</option>
+                  <option value="rating" ${s.sort==='rating'?'selected':''}>En Yüksek Puan</option>
+                  <option value="price_asc" ${s.sort==='price_asc'?'selected':''}>En Düşük Fiyat</option>
+                  <option value="price_desc" ${s.sort==='price_desc'?'selected':''}>En Yüksek Fiyat</option>
+                  <option value="name" ${s.sort==='name'?'selected':''}>İsim A-Z</option>
+                </select>
+                <button class="btn ${s.mapMode ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="Pages.dirState.mapMode=!Pages.dirState.mapMode;Router.render();">
+                  ${icon(s.mapMode ? 'list' : 'map', 15)}<span>${s.mapMode ? 'Liste Görünümü' : 'Bölünmüş Harita'}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="container">
+            <div class="dir-layout ${s.mapMode ? 'map-mode' : ''}">
+              ${!s.mapMode ? `
+                <aside id="filterSidebar" class="filter-sidebar">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                    <h3 style="font-size:1rem;">Filtreler</h3>
+                    <button class="btn btn-ghost btn-sm" onclick="document.getElementById('filterSidebar').classList.remove('mobile-open')">Kapat</button>
+                  </div>
+                  <div class="filter-group">
+                    <div class="filter-title">Mahalle</div>
+                    ${allHoods.map(h => `
+                      <label class="check-row"><input type="checkbox" ${s.hoods.includes(h)?'checked':''} onchange="Pages.toggleDirArray('hoods','${h}')"><span>${h}</span></label>
+                    `).join('')}
+                  </div>
+                  <div class="filter-group">
+                    <div class="filter-title">Saha Tipi</div>
+                    <select class="select" onchange="Pages.dirState.type=this.value;Router.render();">
+                      <option value="">Tümü</option>
+                      <option value="Kapalı" ${s.type==='Kapalı'?'selected':''}>Kapalı</option>
+                      <option value="Açık" ${s.type==='Açık'?'selected':''}>Açık</option>
+                    </select>
+                  </div>
+                  <div class="filter-group">
+                    <div class="filter-title">Maks. Başlangıç Fiyatı: <span class="mono">${formatMoney(s.maxPrice)}</span></div>
+                    <input type="range" min="1200" max="3000" step="100" value="${s.maxPrice}" style="width:100%;accent-color:var(--brand);" oninput="Pages.dirState.maxPrice=Number(this.value);Router.render();">
+                  </div>
+                  <div class="filter-group">
+                    <div class="filter-title">Format</div>
+                    <div class="chip-row">
+                      ${['','6v6','7v7','8v8'].map(f => `<button class="chip ${s.format===f?'active':''}" onclick="Pages.dirState.format='${f}';Router.render();">${f || 'Tümü'}</button>`).join('')}
+                    </div>
+                  </div>
+                  <div class="filter-group">
+                    <div class="filter-title">Olanaklar</div>
+                    ${allAmenities.map(a => `
+                      <label class="check-row"><input type="checkbox" ${s.amenities.includes(a)?'checked':''} onchange="Pages.toggleDirArray('amenities','${a}')"><span>${a}</span></label>
+                    `).join('')}
+                  </div>
+                  <div class="filter-group">
+                    <label class="check-row"><input type="checkbox" ${s.onlyFreeToday?'checked':''} onchange="Pages.dirState.onlyFreeToday=this.checked;Router.render();"><span>Bu akşam boş saati olanlar</span></label>
+                  </div>
+                </aside>
+              ` : ''}
+
+              <div>
+                ${list.length ? list.map(v => {
+                  const minP = Math.min(...v.pitches.map(p => p.dayPrice));
+                  const maxP = Math.max(...v.pitches.map(p => p.primePrice));
+                  const perMin = Math.round(minP / 14);
+                  const perMax = Math.round(maxP / 14);
+                  const isFav = DataStore.data.favorites.includes(v.id);
+                  const freeToday = ['19:00','20:00','21:00','22:00','23:00'].filter(h => DataStore.getSlotStatus(v.id, v.pitches[0].id, today, h) === 'free').slice(0, 3);
+                  return `
+                    <article class="card card-hover venue-row-card" onmouseenter="Pages.highlightPin('${v.id}')" onmouseleave="Pages.highlightPin(null)">
+                      <div class="venue-row-media">
+                        <a href="#/saha/${v.id}" style="display:block;height:100%;">
+                          <img src="${escapeHtml(v.images[0])}" onerror="this.src='${FALLBACK_SVG}'" alt="${escapeHtml(v.name)}" loading="lazy">
+                        </a>
+                        <button class="media-fav ${isFav ? 'active' : ''}" onclick="toggleFavorite('${v.id}', event)" aria-label="Favori">${icon('heart', 16)}</button>
+                      </div>
+                      <div class="venue-row-body">
+                        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                          ${v.recommended ? `<span class="badge badge-amber">Önerilen Tesis</span>` : ''}
+                          <span class="rating-pill">${v.rating.toFixed(1)} · ${v.reviewCount} yorum</span>
+                        </div>
+                        <a href="#/saha/${v.id}"><h3 style="font-size:1.2rem;">${escapeHtml(v.name)}</h3></a>
+                        <div style="font-size:0.84rem;color:var(--text-muted);">${escapeHtml(v.neighborhood)} Mah. · Merkeze ~${v.distanceKm} km (temsili) · ${v.pitches.length} alt saha</div>
+                        <div class="amenity-list">
+                          ${v.amenities.slice(0, 5).map(a => `<span class="amenity-tag">${escapeHtml(a)}</span>`).join('')}
+                          ${v.amenities.length > 5 ? `<span class="amenity-tag">+${v.amenities.length - 5}</span>` : ''}
+                        </div>
+                        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px;">
+                          <span style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">Bu akşam:</span>
+                          ${freeToday.length ? freeToday.map(h => `<a href="#/saha/${v.id}?date=${today}&time=${h}" class="slot-pill">${h}</a>`).join('') : `<span style="font-size:0.8rem;color:var(--danger);">Dolmuş</span>`}
+                        </div>
+                      </div>
+                      <div class="venue-row-price">
+                        <div style="text-align:right;">
+                          <div class="mono" style="font-weight:700;font-size:1.05rem;">${formatMoney(minP)} – ${formatMoney(maxP)}</div>
+                          <div style="font-size:0.78rem;color:var(--text-muted);">7v7 için ~${perMin}–${perMax} ₺/kişi</div>
+                        </div>
+                        <div style="display:flex;flex-direction:column;gap:6px;width:100%;">
+                          <a href="#/saha/${v.id}" class="btn btn-primary btn-sm btn-block">Saatleri Gör</a>
+                          <a href="#/saha/${v.id}#konum" class="btn btn-secondary btn-sm btn-block">Detay & Harita</a>
+                        </div>
+                      </div>
+                    </article>
+                  `;
+                }).join('') : `
+                  <div class="empty-state">
+                    ${icon('compass', 32)}
+                    <h3>Bu filtrelerle uygun tesis yok</h3>
+                    <p style="color:var(--text-2);font-size:0.9rem;">Arama terimini veya seçtiğin filtreleri gevşeterek tekrar deneyebilirsin.</p>
+                    <button class="btn btn-primary btn-sm" onclick="Pages.resetDirFilters()">Filtreleri Sıfırla</button>
+                  </div>
+                `}
+              </div>
+
+              ${s.mapMode ? `
+                <aside class="map-panel">
+                  <div class="board-head">
+                    <h3>Süleymanpaşa Haritası</h3>
+                    <span style="font-size:0.75rem;color:var(--text-muted);">Temsili konumlar</span>
+                  </div>
+                  <div class="map-svg-wrap">
+                    <svg viewBox="0 0 400 400" style="width:100%;height:100%;" aria-hidden="true">
+                      <path d="M0,330 Q120,300 220,340 T400,310 L400,400 L0,400 Z" fill="rgba(30,78,110,0.16)"/>
+                      <path d="M20,120 L380,150 M80,20 L140,340 M250,20 L210,330 M40,240 L370,220" stroke="var(--border)" stroke-width="4" fill="none"/>
+                      <text x="160" y="375" font-size="11" fill="var(--text-muted)" font-family="var(--font-mono)">MARMARA DENİZİ</text>
+                    </svg>
+                    ${list.map(v => {
+                      const p = Math.min(...v.pitches.map(pt => pt.dayPrice));
+                      return `<button class="map-pin" data-pin="${v.id}" style="left:${v.mapPos.x}%;top:${v.mapPos.y}%;" onclick="Pages.selectMapPin('${v.id}')">${formatMoney(p)}</button>`;
+                    }).join('')}
+                    <div id="mapPopupSlot"></div>
+                  </div>
+                </aside>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      },
+      toggleDirArray(key, val) {
+        const arr = this.dirState[key];
+        const i = arr.indexOf(val);
+        if (i >= 0) arr.splice(i, 1); else arr.push(val);
+        Router.render();
+      },
+      resetDirFilters() {
+        this.dirState = { q: '', hoods: [], type: '', maxPrice: 3000, format: '', amenities: [], minRating: 0, onlyFreeToday: false, sort: 'recommended', mapMode: this.dirState.mapMode, hoveredId: null, selectedPin: null };
+        location.hash = '#/sahalar';
+        Router.render();
+      },
+      highlightPin(id) {
+        document.querySelectorAll('.map-pin').forEach(el => {
+          el.classList.toggle('active', id && el.dataset.pin === id);
+        });
+      },
+      selectMapPin(id) {
+        const v = DataStore.getVenue(id);
+        const slot = document.getElementById('mapPopupSlot');
+        if (!v || !slot) return;
+        slot.innerHTML = `
+          <div class="map-popup">
+            <img src="${escapeHtml(v.images[0])}" onerror="this.src='${FALLBACK_SVG}'" style="width:76px;height:58px;border-radius:6px;object-fit:cover;">
+            <div style="flex:1;min-width:0;">
+              <div style="font-weight:700;font-size:0.9rem;">${escapeHtml(v.name)}</div>
+              <div style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(v.neighborhood)} · ${v.rating.toFixed(1)} puan</div>
+            </div>
+            <a href="#/saha/${v.id}" class="btn btn-primary btn-sm">Aç</a>
+          </div>
+        `;
+      },
+
+      /* ======================================================================
+         SAYFA 3: SAHA DETAY & REZERVASYON MATRİSİ
+         ====================================================================== */
+      detailState: { venueId: null, pitchId: null, date: null, time: null, splitCount: 14, extras: [], payment: 'Sahada Nakit / Kart', shareListing: false, showPhone: false },
+
+      venueDetail(venueId, query) {
+        const v = DataStore.getVenue(venueId);
+        if (!v) return `<div class="container section"><div class="empty-state"><h3>Tesis bulunamadı</h3><a href="#/sahalar" class="btn btn-primary btn-sm">Sahalara dön</a></div></div>`;
+
+        const days = getDaysFromToday(7);
+        const st = this.detailState;
+        if (st.venueId !== venueId) {
+          st.venueId = venueId;
+          st.pitchId = query.get('pitch') || v.pitches[0].id;
+          st.date = query.get('date') || days[0].iso;
+          st.time = query.get('time') || null;
+          st.showPhone = false;
+          st.extras = [];
+        }
+        const pitch = v.pitches.find(p => p.id === st.pitchId) || v.pitches[0];
+        const reviews = DataStore.data.reviews.filter(r => r.venueId === v.id);
+        const isFav = DataStore.data.favorites.includes(v.id);
+        const basePrice = st.time ? DataStore.getPitchPrice(pitch, st.time) : 0;
+        const extraPrice = st.extras.includes('Maç Kamerası Linki') ? 150 : 0;
+        const total = basePrice + extraPrice;
+        const perPerson = st.splitCount ? Math.round(total / st.splitCount) : 0;
+
+        const renderSlotGroup = (label, hours) => `
+          <div class="slot-group">
+            <div class="slot-group-label"><span>${label}</span></div>
+            <div class="slot-grid">
+              ${hours.map(h => {
+                const status = DataStore.getSlotStatus(v.id, pitch.id, st.date, h);
+                const price = DataStore.getPitchPrice(pitch, h);
+                const sel = st.time === h && status === 'free';
+                const disabled = status !== 'free';
+                const isLast = status === 'free' && (h === '21:00' || h === '22:00');
+                return `
+                  <button class="slot-cell ${sel ? 'selected' : ''} ${status === 'maint' ? 'maint' : status !== 'free' ? 'booked' : ''} ${isLast ? 'last-dot' : ''}"
+                    ${disabled ? `disabled title="${status === 'maint' ? 'Bakımda / Kapalı' : 'Dolu'}"` : `onclick="Pages.pickSlot('${h}')"`}>
+                    <span class="s-time">${h}</span>
+                    <span class="s-price">${status === 'maint' ? 'Bakımda' : status !== 'free' ? 'Dolu' : formatMoney(price)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+
+        return `
+          <div class="container">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+              <nav class="breadcrumb">
+                <a href="#/">Ana Sayfa</a><span>/</span>
+                <a href="#/sahalar">Halı Sahalar</a><span>/</span>
+                <span>Süleymanpaşa</span><span>/</span>
+                <strong style="color:var(--text);">${escapeHtml(v.name)}</strong>
+              </nav>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-secondary btn-sm" onclick="Pages.copyShareLink()">${icon('share', 15)}<span>Paylaş</span></button>
+                <button class="btn btn-secondary btn-sm" onclick="toggleFavorite('${v.id}', event)">${icon('heart', 15)}<span>${isFav ? 'Favoride' : 'Favorile'}</span></button>
+              </div>
+            </div>
+
+            <div class="bento-gallery">
+              ${[0,1,2,3,4].map(idx => {
+                const img = v.images[idx] || v.images[0];
+                return `<div class="bento-item ${idx===0?'bento-main':'bento-extra'}" onclick="UI.openLightbox('${v.id}', ${idx % v.images.length})">
+                  <img src="${escapeHtml(img)}" onerror="this.src='${FALLBACK_SVG}'" alt="${escapeHtml(v.name)} fotoğraf ${idx+1}" loading="lazy">
+                </div>`;
+              }).join('')}
+              <button class="btn btn-secondary btn-sm bento-more-btn" onclick="UI.openLightbox('${v.id}', 0)">Tüm fotoğrafları gör (${v.images.length})</button>
+            </div>
+
+            <div class="detail-layout">
+              <div>
+                <div class="detail-block">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                    ${v.recommended ? `<span class="badge badge-amber">Önerilen Tesis</span>` : ''}
+                    <span class="rating-pill">${v.rating.toFixed(1)} · ${v.reviewCount} yorum</span>
+                    <span class="badge badge-neutral">${escapeHtml(v.neighborhood)} Mah.</span>
+                  </div>
+                  <h1 style="font-size:clamp(1.6rem,2.6vw,2.2rem);margin-bottom:10px;">${escapeHtml(v.name)}</h1>
+                  <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:0.9rem;color:var(--text-2);align-items:center;">
+                    <span style="display:inline-flex;align-items:center;gap:6px;">${icon('mapPin', 16)}${escapeHtml(v.address)}</span>
+                    <span style="display:inline-flex;align-items:center;gap:6px;">${icon('clock', 16)}${v.hours}</span>
+                    <button class="btn btn-secondary btn-sm" onclick="Pages.detailState.showPhone=!Pages.detailState.showPhone;Router.render();">
+                      ${icon('phone', 14)}<span class="mono">${st.showPhone ? v.phone : '0282 ••• •• ••'}</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="detail-block">
+                  <h2 style="font-size:1.25rem;margin-bottom:12px;">Saha Seçimi & Saat Matrisi</h2>
+                  <div class="pitch-tabs">
+                    ${v.pitches.map(p => `
+                      <button class="btn ${p.id === pitch.id ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="Pages.detailState.pitchId='${p.id}';Pages.detailState.time=null;Router.render();">
+                        ${escapeHtml(p.name)} (${p.size})
+                      </button>
+                    `).join('')}
+                  </div>
+
+                  <div class="date-strip">
+                    ${days.map(d => `
+                      <button class="date-tile ${st.date === d.iso ? 'active' : ''}" onclick="Pages.detailState.date='${d.iso}';Pages.detailState.time=null;Router.render();">
+                        <span class="d-day">${d.label}</span>
+                        <span class="d-num">${d.num}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+
+                  ${renderSlotGroup('Gündüz Tarifesi (12:00 – 18:00)', ['12:00','13:00','14:00','15:00','16:00','17:00'])}
+                  ${renderSlotGroup('Akşam / Prime-Time (18:00 – 23:00)', ['18:00','19:00','20:00','21:00','22:00'])}
+                  ${renderSlotGroup('Gece (23:00 – 01:00)', ['23:00','00:00'])}
+                </div>
+
+                <div class="detail-block">
+                  <h2 style="font-size:1.25rem;margin-bottom:12px;">Olanaklar & Teknik Özellikler</h2>
+                  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;margin-bottom:16px;">
+                    <div class="card" style="padding:12px;"><div style="font-size:0.75rem;color:var(--text-muted);">Zemin</div><div style="font-weight:600;">${escapeHtml(pitch.grass)}</div></div>
+                    <div class="card" style="padding:12px;"><div style="font-size:0.75rem;color:var(--text-muted);">Boyut</div><div class="mono" style="font-weight:600;">${pitch.size}</div></div>
+                    <div class="card" style="padding:12px;"><div style="font-size:0.75rem;color:var(--text-muted);">Format</div><div class="mono" style="font-weight:600;">${pitch.format}</div></div>
+                    <div class="card" style="padding:12px;"><div style="font-size:0.75rem;color:var(--text-muted);">Tip</div><div style="font-weight:600;">${pitch.type}</div></div>
+                  </div>
+                  <div class="amenity-list">${v.amenities.map(a => `<span class="amenity-tag">${icon('check', 13)}${escapeHtml(a)}</span>`).join('')}</div>
+                </div>
+
+                <div class="detail-block" id="konum">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+                    <h2 style="font-size:1.25rem;">Konum & Ulaşım</h2>
+                    <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.mapsQuery)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Google Haritalar'da Yol Tarifi Al</a>
+                  </div>
+                  <div style="border-radius:var(--radius-card);overflow:hidden;border:1px solid var(--border);height:260px;background:var(--bg-alt);">
+                    <iframe title="${escapeHtml(v.name)} harita" style="width:100%;height:100%;border:0;" loading="lazy" src="https://maps.google.com/maps?q=${encodeURIComponent(v.mapsQuery)}&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
+                  </div>
+                </div>
+
+                <div class="detail-block">
+                  <h2 style="font-size:1.25rem;margin-bottom:14px;">Değerlendirmeler (${reviews.length})</h2>
+                  <div style="display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:20px;max-width:460px;">
+                    ${[['Zemin Kalitesi', 9.0], ['Aydınlatma', 8.8], ['Temizlik & Duş', 8.6], ['İşletme İlgisi', 9.2]].map(([lbl, val]) => `
+                      <div class="rating-bar-row"><span>${lbl}</span><div class="bar-track"><div class="bar-fill" style="width:${val*10}%"></div></div><span class="mono">${val.toFixed(1)}</span></div>
+                    `).join('')}
+                  </div>
+
+                  <div class="card" style="padding:16px;margin-bottom:20px;">
+                    <h4 style="margin-bottom:10px;">Yorum Yaz</h4>
+                    <form onsubmit="Pages.submitReview(event, '${v.id}')">
+                      <div style="display:flex;gap:10px;margin-bottom:10px;align-items:center;">
+                        <label style="font-size:0.84rem;font-weight:600;">Puan:</label>
+                        <select id="revRating" class="select" style="width:90px;">
+                          <option value="10">10</option><option value="9" selected>9</option><option value="8">8</option><option value="7">7</option><option value="6">6</option>
+                        </select>
+                      </div>
+                      <textarea id="revText" class="textarea" required placeholder="Zemin, aydınlatma ve tesis deneyimini paylaş..."></textarea>
+                      <button class="btn btn-primary btn-sm" style="margin-top:10px;" type="submit">Yorumu Gönder</button>
+                    </form>
+                  </div>
+
+                  ${reviews.map(r => `
+                    <div class="review-card">
+                      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                        <strong>${escapeHtml(r.author)}</strong>
+                        <span class="mono" style="font-size:0.8rem;color:var(--text-muted);">${r.rating}/10 · ${escapeHtml(r.date)}</span>
+                      </div>
+                      <p style="font-size:0.9rem;color:var(--text-2);">${escapeHtml(r.text)}</p>
+                      ${r.reply ? `<div class="owner-reply"><strong>Tesis Yanıtı:</strong> ${escapeHtml(r.reply)}</div>` : ''}
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <aside class="booking-drawer" id="bookingDrawer">
+                <h3 style="font-size:1.1rem;margin-bottom:12px;">Rezervasyon Özeti</h3>
+                <div class="summary-row"><span style="color:var(--text-muted);">Saha</span><strong>${escapeHtml(pitch.name)}</strong></div>
+                <div class="summary-row"><span style="color:var(--text-muted);">Tarih</span><span class="mono">${escapeHtml(st.date)}</span></div>
+                <div class="summary-row"><span style="color:var(--text-muted);">Saat</span><span class="mono" style="color:${st.time?'var(--brand)':'var(--text-muted)'};font-weight:600;">${st.time ? `${st.time} – ${String((parseInt(st.time)+1)%24).padStart(2,'0')}:00` : 'Matristen seçin'}</span></div>
+
+                <div class="divider" style="margin:12px 0;"></div>
+
+                <div style="font-size:0.82rem;font-weight:700;margin-bottom:6px;">İsteğe Bağlı Ekstralar</div>
+                ${['Yelek Takımı', 'Maç Topu', 'Maç Kamerası Linki'].map(ex => `
+                  <label class="check-row">
+                    <input type="checkbox" ${st.extras.includes(ex)?'checked':''} onchange="Pages.toggleExtra('${ex}')">
+                    <span style="flex:1;">${ex}</span>
+                    <span class="mono" style="font-size:0.78rem;color:var(--text-muted);">${ex==='Maç Kamerası Linki'?'+150 ₺':'Ücretsiz'}</span>
+                  </label>
+                `).join('')}
+
+                <div class="split-calc">
+                  <div style="display:flex;justify-content:space-between;font-size:0.82rem;">
+                    <strong>Kişi Başı Hesaplayıcı</strong>
+                    <span class="mono" style="color:var(--brand);font-weight:600;">${total ? `~${formatMoney(perPerson)} / kişi` : '—'}</span>
+                  </div>
+                  <div class="split-btns">
+                    ${[12, 14, 16].map(n => `<button class="${st.splitCount===n?'active':''}" onclick="Pages.detailState.splitCount=${n};Router.render();">${n} kişi</button>`).join('')}
+                  </div>
+                </div>
+
+                <div class="field" style="margin-bottom:10px;">
+                  <label>Ödeme Tercihi (temsili)</label>
+                  <select class="select" onchange="Pages.detailState.payment=this.value;">
+                    <option ${st.payment==='Sahada Nakit / Kart'?'selected':''}>Sahada Nakit / Kart</option>
+                    <option ${st.payment==='Kapora / Havale Talebi'?'selected':''}>Kapora / Havale Talebi</option>
+                  </select>
+                </div>
+                <div class="field" style="margin-bottom:10px;">
+                  <label>Maç Notu</label>
+                  <input id="bkNote" class="input" placeholder="Örn. yedek top, yelek...">
+                </div>
+                <label class="check-row" style="margin-bottom:14px;">
+                  <input type="checkbox" ${st.shareListing?'checked':''} onchange="Pages.detailState.shareListing=this.checked;">
+                  <span style="font-size:0.82rem;">Maç Panosu'nda eksik oyuncu ilanı olarak paylaş</span>
+                </label>
+
+                <div class="summary-row" style="font-size:1.05rem;font-weight:700;margin-bottom:12px;">
+                  <span>Toplam</span>
+                  <span class="mono">${total ? formatMoney(total) : '—'}</span>
+                </div>
+                <button class="btn btn-primary btn-lg btn-block" onclick="Pages.submitBooking('${v.id}')">Rezervasyon Talebi Gönder</button>
+                <p style="font-size:0.76rem;color:var(--text-muted);margin-top:10px;text-align:center;">
+                  Tesis onayladıktan sonra rezervasyon kesinleşir. Maçtan 6 saat öncesine kadar ücretsiz iptal.
+                </p>
+              </aside>
+            </div>
+          </div>
+
+          <div class="mobile-detail-bar show">
+            <div>
+              <div class="mono" style="font-weight:700;">${total ? formatMoney(total) : 'Saat seçin'}</div>
+              <div style="font-size:0.75rem;color:var(--text-muted);">${st.time || 'Matristen boş saat seç'}</div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="document.getElementById('bookingDrawer').scrollIntoView({behavior:'smooth'})">Özete Git</button>
+          </div>
+        `;
+      },
+      pickSlot(time) {
+        this.detailState.time = time;
+        Router.render();
+      },
+      toggleExtra(ex) {
+        const arr = this.detailState.extras;
+        const i = arr.indexOf(ex);
+        if (i >= 0) arr.splice(i, 1); else arr.push(ex);
+        Router.render();
+      },
+      copyShareLink() {
+        const txt = location.href;
+        const ta = document.createElement('textarea');
+        ta.value = txt; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); ta.remove();
+        UI.toast('Sayfa bağlantısı kopyalandı.', 'success');
+      },
+      submitReview(ev, venueId) {
+        ev.preventDefault();
+        const user = DataStore.getCurrentUser();
+        if (!user) { UI.openAuthModal('login', () => this.submitReview(ev, venueId)); return; }
+        const text = document.getElementById('revText').value.trim();
+        const rating = Number(document.getElementById('revRating').value);
+        DataStore.data.reviews.unshift({
+          id: 'rev-' + Date.now(), venueId, author: user.name,
+          date: getDaysFromToday(1)[0].short, rating,
+          scores: { zemin: rating, aydinlatma: rating, temizlik: rating, ilgi: rating },
+          text, reply: ''
+        });
+        DataStore.save();
+        UI.toast('Yorumunuz eklendi.', 'success');
+        Router.render();
+      },
+      submitBooking(venueId) {
+        const st = this.detailState;
+        if (!st.time) { UI.toast('Lütfen önce saat matrisinden boş bir saat seçin.', 'error'); return; }
+        const user = DataStore.getCurrentUser();
+        if (!user) {
+          UI.toast('Devam etmek için giriş yapın; seçiminiz korunacak.');
+          UI.openAuthModal('login', () => this.submitBooking(venueId));
+          return;
+        }
+        const v = DataStore.getVenue(venueId);
+        const pitch = v.pitches.find(p => p.id === st.pitchId) || v.pitches[0];
+        const total = DataStore.getPitchPrice(pitch, st.time) + (st.extras.includes('Maç Kamerası Linki') ? 150 : 0);
+        const code = 'SM-2026-' + Math.floor(1000 + Math.random() * 9000);
+        const note = (document.getElementById('bkNote')?.value || '').trim();
+
+        DataStore.data.bookings.unshift({
+          id: code, venueId: v.id, pitchId: pitch.id, userId: user.id, userName: user.name,
+          date: st.date, time: st.time, price: total, splitCount: st.splitCount,
+          extras: [...st.extras], payment: st.payment, note, status: 'pending',
+          createdAt: new Date().toISOString()
+        });
+
+        if (st.shareListing) {
+          DataStore.data.listings.unshift({
+            id: 'lst-' + Date.now(), type: 'player', level: 'Orta',
+            title: `${v.name} maçına eksik oyuncu`, venueId: v.id, date: st.date, time: st.time,
+            pricePerPerson: Math.round(total / st.splitCount), format: pitch.format,
+            positions: ['Fark etmez'], totalSpots: st.splitCount, filledSpots: st.splitCount - 2,
+            ownerName: user.name, ownerMatches: 4, postedAgo: 'Az önce', ageGroup: 'Genel',
+            phoneHidden: user.phone, note: note || 'Rezervasyon üzerinden açılan ilan.', status: 'open', joined: false
+          });
+        }
+
+        st.time = null;
+        DataStore.save();
+        UI.openModal(`
+          <div class="modal-head"><h3>Rezervasyon Talebi Gönderildi</h3><button class="btn btn-ghost btn-icon" onclick="UI.closeModal()">${icon('x')}</button></div>
+          <div class="modal-body" style="text-align:center;">
+            <div class="badge badge-brand" style="margin-bottom:10px;">Onay Bekliyor</div>
+            <div class="mono" style="font-size:1.5rem;font-weight:700;margin-bottom:8px;">${code}</div>
+            <p style="font-size:0.9rem;color:var(--text-2);margin-bottom:16px;">${escapeHtml(v.name)} · ${escapeHtml(pitch.name)} için talebiniz kaydedildi.</p>
+            <div style="display:flex;gap:8px;justify-content:center;">
+              <a href="#/maclarim" class="btn btn-primary btn-sm" onclick="UI.closeModal()">Rezervasyonlarım</a>
+              <button class="btn btn-secondary btn-sm" onclick="UI.closeModal()">Kapat</button>
+            </div>
+          </div>
+        `);
+        Router.render();
+      },
+
+      /* ======================================================================
+         SAYFA 4: MAÇ PANOSU (OYUNCU / KALECİ / RAKİP)
+         ====================================================================== */
+      boardTab: 'all',
+      board() {
+        const list = DataStore.data.listings.filter(l => {
+          if (this.boardTab === 'player') return l.type === 'player';
+          if (this.boardTab === 'opponent') return l.type === 'opponent';
+          return true;
+        });
+        const totalMissing = list.reduce((acc, l) => acc + Math.max(0, l.totalSpots - l.filledSpots), 0);
+
+        return `
+          <div class="container section">
+            <div class="section-head">
+              <div>
+                <h1 class="section-title">Maç Panosu</h1>
+                <p class="section-desc">${list.length} açık ilan · ${totalMissing} eksik oyuncu kontenjanı</p>
+              </div>
+              <button class="btn btn-primary" onclick="Pages.openNewListingModal()">${icon('plus', 16)}<span>İlan Aç</span></button>
+            </div>
+
+            <div class="tabs-bar">
+              <button class="tab-btn ${this.boardTab==='all'?'active':''}" onclick="Pages.boardTab='all';Router.render();">Tümü</button>
+              <button class="tab-btn ${this.boardTab==='player'?'active':''}" onclick="Pages.boardTab='player';Router.render();">Oyuncu / Kaleci Aranıyor</button>
+              <button class="tab-btn ${this.boardTab==='opponent'?'active':''}" onclick="Pages.boardTab='opponent';Router.render();">Rakip Takım Aranıyor</button>
+            </div>
+
+            <div class="board-grid">
+              ${list.map(l => {
+                const v = DataStore.getVenue(l.venueId);
+                const pct = Math.min(100, Math.round((l.filledSpots / l.totalSpots) * 100));
+                return `
+                  <article class="card listing-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                      <div style="display:flex;gap:6px;">
+                        <span class="badge ${l.type==='opponent'?'badge-info':'badge-brand'}">${l.type==='opponent'?'Rakip Takım':'Oyuncu Aranıyor'}</span>
+                        <span class="badge badge-neutral">${escapeHtml(l.level)}</span>
+                      </div>
+                      <span style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(l.postedAgo)}</span>
+                    </div>
+                    <h3 style="font-size:1.08rem;">${escapeHtml(l.title)}</h3>
+                    <div style="font-size:0.86rem;color:var(--text-2);display:flex;flex-direction:column;gap:4px;">
+                      <div><a href="#/saha/${l.venueId}" style="font-weight:600;color:var(--brand);">${escapeHtml(v ? v.name : '')}</a> · ${escapeHtml(l.ageGroup)}</div>
+                      <div class="mono" style="font-size:0.82rem;">${escapeHtml(l.date)} · ${l.time} · ${l.pricePerPerson ? formatMoney(l.pricePerPerson) + ' / kişi' : 'Ücretsiz'}</div>
+                    </div>
+                    <div>
+                      <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:4px;">
+                        <span>Kadro: <strong class="mono">${l.filledSpots}/${l.totalSpots}</strong></span>
+                        <span style="color:var(--brand);font-weight:600;">${Math.max(0, l.totalSpots - l.filledSpots)} kişilik yer</span>
+                      </div>
+                      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border);gap:10px;flex-wrap:wrap;">
+                      <span style="font-size:0.84rem;color:var(--text-2);">${escapeHtml(l.ownerName)} · ${l.ownerMatches} maç</span>
+                      ${l.joined
+                        ? `<span class="badge badge-brand">${icon('phone', 13)} ${escapeHtml(l.phoneHidden)}</span>`
+                        : `<button class="btn btn-primary btn-sm" onclick="Pages.joinListing('${l.id}')">Katılım Talebi Gönder</button>`}
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      },
+      joinListing(id) {
+        const l = DataStore.data.listings.find(x => x.id === id);
+        if (!l) return;
+        l.joined = true;
+        if (l.filledSpots < l.totalSpots) l.filledSpots += 1;
+        DataStore.save();
+        UI.toast('Katılım talebi onaylandı, iletişim numarası açıldı.', 'success');
+        Router.render();
+      },
+      openNewListingModal() {
+        const user = DataStore.getCurrentUser();
+        if (!user) { UI.openAuthModal('login', () => this.openNewListingModal()); return; }
+        const today = getDaysFromToday(1)[0].iso;
+        UI.openModal(`
+          <div class="modal-head"><h3>Yeni Maç İlanı Aç</h3><button class="btn btn-ghost btn-icon" onclick="UI.closeModal()">${icon('x')}</button></div>
+          <form onsubmit="Pages.saveNewListing(event)">
+            <div class="modal-body" style="display:flex;flex-direction:column;gap:12px;">
+              <div class="field"><label>İlan Türü</label><select id="nlType" class="select"><option value="player">Oyuncu / Kaleci Aranıyor</option><option value="opponent">Rakip Takım Aranıyor</option></select></div>
+              <div class="field"><label>Başlık</label><input id="nlTitle" class="input" required placeholder="Örn. 21:00 maçına 1 kaleci"></div>
+              <div class="field"><label>Tesis</label><select id="nlVenue" class="select">${DataStore.data.venues.map(v => `<option value="${v.id}">${escapeHtml(v.name)}</option>`).join('')}</select></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div class="field"><label>Tarih</label><input id="nlDate" class="input" type="date" value="${today}" required></div>
+                <div class="field"><label>Saat</label><input id="nlTime" class="input" value="21:00" required></div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div class="field"><label>Kişi Başı Ücret (₺)</label><input id="nlPrice" class="input" type="number" value="160" min="0"></div>
+                <div class="field"><label>Seviye</label><select id="nlLevel" class="select"><option>Eğlence</option><option selected>Orta</option><option>Rekabetçi</option></select></div>
+              </div>
+              <div class="field"><label>Not</label><textarea id="nlNote" class="textarea" placeholder="Ekip ve oyun hakkında kısa bilgi..."></textarea></div>
+            </div>
+            <div class="modal-foot">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="UI.closeModal()">Vazgeç</button>
+              <button type="submit" class="btn btn-primary btn-sm">İlanı Yayınla</button>
+            </div>
+          </form>
+        `);
+      },
+      saveNewListing(ev) {
+        ev.preventDefault();
+        const user = DataStore.getCurrentUser();
+        DataStore.data.listings.unshift({
+          id: 'lst-' + Date.now(),
+          type: document.getElementById('nlType').value,
+          title: document.getElementById('nlTitle').value.trim(),
+          venueId: document.getElementById('nlVenue').value,
+          date: document.getElementById('nlDate').value,
+          time: document.getElementById('nlTime').value.trim(),
+          pricePerPerson: Number(document.getElementById('nlPrice').value) || 0,
+          level: document.getElementById('nlLevel').value,
+          format: '7v7', positions: ['Fark etmez'], totalSpots: 14, filledSpots: 12,
+          ownerName: user.name, ownerMatches: 5, postedAgo: 'Az önce', ageGroup: 'Genel',
+          phoneHidden: user.phone, note: document.getElementById('nlNote').value.trim(),
+          status: 'open', joined: false
+        });
+        DataStore.save();
+        UI.closeModal();
+        UI.toast('İlan Maç Panosu\'na eklendi.', 'success');
+        location.hash = '#/mac-panosu';
+        Router.render();
+      },
+
+      /* ======================================================================
+         SAYFA 5: REZERVASYONLARIM & MAÇLARIM
+         ====================================================================== */
+      bookingsTab: 'upcoming',
+      bookings(query) {
+        if (query.get('tab') === 'favs') this.bookingsTab = 'favs';
+        const today = getDaysFromToday(1)[0].iso;
+        const t = this.bookingsTab;
+
+        let content = '';
+        if (t === 'favs') {
+          const favVenues = DataStore.data.venues.filter(v => DataStore.data.favorites.includes(v.id));
+          content = favVenues.length ? favVenues.map(v => `
+            <div class="card res-row">
+              <img class="res-thumb" src="${escapeHtml(v.images[0])}" onerror="this.src='${FALLBACK_SVG}'" alt="">
+              <div>
+                <a href="#/saha/${v.id}"><h3>${escapeHtml(v.name)}</h3></a>
+                <div style="font-size:0.86rem;color:var(--text-muted);">${escapeHtml(v.neighborhood)} Mah. · ${v.rating.toFixed(1)} puan</div>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <a href="#/saha/${v.id}" class="btn btn-primary btn-sm">Saatleri Gör</a>
+                <button class="btn btn-secondary btn-sm" onclick="toggleFavorite('${v.id}', event)">Çıkar</button>
+              </div>
+            </div>
+          `).join('') : `<div class="empty-state"><h3>Henüz favori sahan yok</h3><a href="#/sahalar" class="btn btn-primary btn-sm">Sahaları İncele</a></div>`;
+        } else {
+          const rows = DataStore.data.bookings.filter(b => {
+            if (t === 'upcoming') return b.status === 'confirmed' && b.date >= today;
+            if (t === 'pending') return b.status === 'pending';
+            if (t === 'past') return b.date < today && b.status !== 'cancelled';
+            if (t === 'cancelled') return b.status === 'cancelled';
+            return true;
+          });
+          content = rows.length ? rows.map(b => {
+            const v = DataStore.getVenue(b.venueId);
+            const st = STATUS_LABELS[b.status] || STATUS_LABELS.pending;
+            return `
+              <div class="card res-row">
+                <img class="res-thumb" src="${escapeHtml(v ? v.images[0] : '')}" onerror="this.src='${FALLBACK_SVG}'" alt="">
+                <div>
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
+                    <span class="mono" style="font-size:0.8rem;font-weight:600;color:var(--text-muted);">${escapeHtml(b.id)}</span>
+                    <span class="badge ${st.cls}">${st.text}</span>
+                  </div>
+                  <h3 style="font-size:1.05rem;">${escapeHtml(v ? v.name : '')}</h3>
+                  <div class="mono" style="font-size:0.84rem;color:var(--text-2);margin-top:2px;">${b.date} · ${b.time} · ${formatMoney(b.price)}</div>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button class="btn btn-secondary btn-sm" onclick="Pages.openTicket('${b.id}')">Maç Bileti</button>
+                  ${b.status !== 'cancelled' && b.date >= today ? `<button class="btn btn-danger btn-sm" onclick="Pages.cancelBooking('${b.id}')">İptal Et</button>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('') : `<div class="empty-state"><h3>Bu sekmede kayıt yok</h3><a href="#/sahalar" class="btn btn-primary btn-sm">Saha Ara</a></div>`;
+        }
+
+        return `
+          <div class="container section">
+            <h1 class="section-title" style="margin-bottom:18px;">Rezervasyonlarım & Maçlarım</h1>
+            <div class="tabs-bar">
+              ${[['upcoming','Yaklaşan'],['pending','Onay Bekleyen'],['past','Geçmiş'],['cancelled','İptal Edilen'],['favs','Favori Sahalarım']].map(([k,lbl]) => `
+                <button class="tab-btn ${t===k?'active':''}" onclick="Pages.bookingsTab='${k}';Router.render();">${lbl}</button>
+              `).join('')}
+            </div>
+            ${content}
+          </div>
+        `;
+      },
+      cancelBooking(id) {
+        const b = DataStore.data.bookings.find(x => x.id === id);
+        if (!b) return;
+        b.status = 'cancelled';
+        DataStore.save();
+        UI.toast('Rezervasyon iptal edildi, saat tekrar boşa düştü.', 'success');
+        Router.render();
+      },
+      openTicket(id) {
+        const b = DataStore.data.bookings.find(x => x.id === id);
+        const v = b ? DataStore.getVenue(b.venueId) : null;
+        if (!b || !v) return;
+        const waText = `SahadaMaç Onay: ${v.name} | Tarih: ${b.date} ${b.time} | Kod: ${b.id} | Kişi başı: ~${Math.round(b.price / (b.splitCount||14))} TL`;
+        UI.openModal(`
+          <div class="modal-head"><h3>Dijital Maç Bileti</h3><button class="btn btn-ghost btn-icon" onclick="UI.closeModal()">${icon('x')}</button></div>
+          <div class="modal-body" style="text-align:center;">
+            <svg width="110" height="110" viewBox="0 0 110 110" style="margin:0 auto 12px;border:1px solid var(--border);padding:6px;border-radius:8px;background:#fff;">
+              <rect x="8" y="8" width="28" height="28" fill="#141A17"/><rect x="74" y="8" width="28" height="28" fill="#141A17"/><rect x="8" y="74" width="28" height="28" fill="#141A17"/>
+              <rect x="46" y="14" width="10" height="10" fill="#141A17"/><rect x="46" y="34" width="10" height="22" fill="#141A17"/><rect x="64" y="46" width="16" height="16" fill="#141A17"/>
+              <rect x="46" y="68" width="18" height="12" fill="#141A17"/><rect x="74" y="74" width="14" height="26" fill="#141A17"/>
+            </svg>
+            <div class="mono" style="font-weight:700;font-size:1.15rem;">${b.id}</div>
+            <div style="font-weight:700;margin-top:6px;">${escapeHtml(v.name)}</div>
+            <div class="mono" style="font-size:0.86rem;color:var(--text-2);margin:4px 0 12px;">${b.date} · ${b.time}</div>
+            <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:16px;">${escapeHtml(v.address)}</p>
+            <button class="btn btn-primary btn-sm" onclick="const ta=document.createElement('textarea');ta.value='${escapeHtml(waText)}';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();UI.toast('WhatsApp mesaj taslağı kopyalandı.','success');">
+              ${icon('copy', 15)}<span>WhatsApp Mesajını Kopyala</span>
+            </button>
+          </div>
+        `);
+      },
+
+      /* ======================================================================
+         SAYFA 6: PROFİLİM & OYUNCU KARTIM
+         ====================================================================== */
+      profile() {
+        const user = DataStore.getCurrentUser();
+        if (!user) {
+          return `<div class="container section"><div class="empty-state"><h3>Profilini görmek için giriş yap</h3><button class="btn btn-primary btn-sm" onclick="UI.openAuthModal()">Giriş Yap</button></div></div>`;
+        }
+        return `
+          <div class="container section" style="max-width:780px;">
+            <h1 class="section-title" style="margin-bottom:20px;">Profilim & Oyuncu Kartım</h1>
+            <form class="card" style="padding:22px;display:flex;flex-direction:column;gap:14px;margin-bottom:20px;" onsubmit="Pages.saveProfile(event)">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="field"><label>Ad Soyad</label><input id="pfName" class="input" value="${escapeHtml(user.name)}"></div>
+                <div class="field"><label>E-posta</label><input class="input" value="${escapeHtml(user.email)}" disabled></div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="field"><label>Telefon</label><input id="pfPhone" class="input" value="${escapeHtml(user.phone)}"></div>
+                <div class="field"><label>Tercih Edilen Mevki</label>
+                  <select id="pfPos" class="select">${['Kaleci','Defans','Orta Saha','Forvet'].map(p => `<option ${user.playerCard.position===p?'selected':''}>${p}</option>`).join('')}</select>
+                </div>
+              </div>
+              <div class="field"><label>Oyuncu Notu</label><textarea id="pfNote" class="textarea">${escapeHtml(user.playerCard.note)}</textarea></div>
+              <div><button class="btn btn-primary btn-sm" type="submit">Bilgileri Kaydet</button></div>
+            </form>
+
+            <div class="card" style="padding:22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+              <div>
+                <h3>Verileri Sıfırla</h3>
+                <p style="font-size:0.86rem;color:var(--text-2);">Tüm yerel rezervasyon, ilan ve yorumları başlangıç durumuna döndürür.</p>
+              </div>
+              <button class="btn btn-danger btn-sm" onclick="DataStore.reset();UI.renderHeader();UI.toast('Veriler sıfırlandı.','success');Router.render();">Varsayılana Dön</button>
+            </div>
+          </div>
+        `;
+      },
+      saveProfile(ev) {
+        ev.preventDefault();
+        const u = DataStore.getCurrentUser();
+        u.name = document.getElementById('pfName').value.trim();
+        u.phone = document.getElementById('pfPhone').value.trim();
+        u.playerCard.position = document.getElementById('pfPos').value;
+        u.playerCard.note = document.getElementById('pfNote').value.trim();
+        DataStore.save();
+        UI.renderHeader();
+        UI.toast('Profil güncellendi.', 'success');
+      },
+
+      /* ======================================================================
+         SAYFA 8: ADMİN & TESİS YÖNETİM PANELİ
+         ====================================================================== */
+      adminTab: 'overview',
+      admin() {
+        const user = DataStore.getCurrentUser();
+        if (!user || user.role !== 'admin') {
+          return `<div class="container section"><div class="empty-state"><h3>Yönetici yetkisi gerekli</h3><button class="btn btn-primary btn-sm" onclick="Auth.demoLogin('u-admin')">Örnek Yönetici Olarak Gir</button></div></div>`;
+        }
+        const t = this.adminTab;
+        const pendingCount = DataStore.data.bookings.filter(b => b.status === 'pending').length;
+        const days = getDaysFromToday(7);
+        let body = '';
+
+        if (t === 'overview') {
+          const bars = [12, 18, 15, 22, 27, 31, 24];
+          body = `
+            <h1 class="section-title" style="margin-bottom:18px;">Genel Bakış</h1>
+            <div class="kpi-grid">
+              <div class="card kpi-card"><div style="font-size:0.8rem;color:var(--text-muted);">Toplam Rezervasyon</div><div class="kpi-val">${DataStore.data.bookings.length}</div></div>
+              <div class="card kpi-card"><div style="font-size:0.8rem;color:var(--text-muted);">Onay Bekleyen</div><div class="kpi-val" style="color:var(--amber);">${pendingCount}</div></div>
+              <div class="card kpi-card"><div style="font-size:0.8rem;color:var(--text-muted);">Haftalık Doluluk</div><div class="kpi-val" style="color:var(--brand);">%68</div></div>
+              <div class="card kpi-card"><div style="font-size:0.8rem;color:var(--text-muted);">Aktif Maç İlanı</div><div class="kpi-val">${DataStore.data.listings.length}</div></div>
+            </div>
+            <div class="card" style="padding:20px;">
+              <h3 style="margin-bottom:14px;">7 Günlük Rezervasyon Yoğunluğu (Temsili)</h3>
+              <svg viewBox="0 0 560 160" style="width:100%;height:160px;">
+                ${bars.map((val, i) => {
+                  const h = val * 3.8;
+                  const x = 24 + i * 74;
+                  return `<rect x="${x}" y="${130-h}" width="42" height="${h}" rx="5" fill="var(--brand)" opacity="${i===5?'1':'0.75'}"/>
+                    <text x="${x+21}" y="150" text-anchor="middle" font-size="11" fill="var(--text-muted)" font-family="var(--font-mono)">${days[i].label}</text>`;
+                }).join('')}
+              </svg>
+            </div>
+          `;
+        } else if (t === 'calendar') {
+          const v = DataStore.data.venues[0];
+          const p = v.pitches[0];
+          body = `
+            <h1 class="section-title" style="margin-bottom:14px;">Haftalık Doluluk Matrisi — ${escapeHtml(v.name)}</h1>
+            <p style="font-size:0.86rem;color:var(--text-2);margin-bottom:14px;">Hücrelere tıklayarak bakıma alabilir veya tekrar açabilirsiniz.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Saat</th>${days.map(d => `<th>${d.label}<br><small style="font-weight:400;">${d.num}</small></th>`).join('')}</tr></thead>
+                <tbody>
+                  ${['17:00','18:00','19:00','20:00','21:00','22:00','23:00'].map(h => `
+                    <tr><td class="mono" style="font-weight:600;">${h}</td>
+                    ${days.map(d => {
+                      const st = DataStore.getSlotStatus(v.id, p.id, d.iso, h);
+                      const lbl = st==='free'?'Boş':st==='maint'?'Bakımda':st==='pending'?'Bekliyor':'Dolu';
+                      return `<td><div class="cal-cell ${st}" onclick="Pages.toggleMaint('${v.id}','${p.id}','${d.iso}','${h}')">${lbl}</div></td>`;
+                    }).join('')}</tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+        } else if (t === 'bookings') {
+          body = `
+            <h1 class="section-title" style="margin-bottom:14px;">Rezervasyon Yönetimi</h1>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Kod</th><th>Kullanıcı</th><th>Tarih/Saat</th><th>Tutar</th><th>Durum</th><th>İşlem</th></tr></thead>
+                <tbody>
+                  ${DataStore.data.bookings.map(b => {
+                    const st = STATUS_LABELS[b.status] || STATUS_LABELS.pending;
+                    return `<tr>
+                      <td class="mono">${b.id}</td><td>${escapeHtml(b.userName)}</td>
+                      <td class="mono">${b.date} ${b.time}</td><td class="mono">${formatMoney(b.price)}</td>
+                      <td><span class="badge ${st.cls}">${st.text}</span></td>
+                      <td style="display:flex;gap:6px;">
+                        ${b.status==='pending'?`<button class="btn btn-primary btn-sm" onclick="Pages.adminSetStatus('${b.id}','confirmed')">Onayla</button>`:''}
+                        ${b.status!=='cancelled'?`<button class="btn btn-danger btn-sm" onclick="Pages.adminSetStatus('${b.id}','cancelled')">İptal</button>`:''}
+                      </td>
+                    </tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+        } else if (t === 'reviews') {
+          body = `
+            <h1 class="section-title" style="margin-bottom:14px;">Yorum Yönetimi</h1>
+            ${DataStore.data.reviews.map(r => `
+              <div class="card" style="padding:16px;margin-bottom:12px;">
+                <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                  <strong>${escapeHtml(r.author)} · ${r.rating}/10</strong>
+                  <span style="font-size:0.8rem;color:var(--text-muted);">${escapeHtml(r.date)}</span>
+                </div>
+                <p style="font-size:0.9rem;color:var(--text-2);margin-bottom:10px;">${escapeHtml(r.text)}</p>
+                <div style="display:flex;gap:8px;">
+                  <input id="rep-${r.id}" class="input" placeholder="Tesis sahibi yanıtı yaz..." value="${escapeHtml(r.reply||'')}">
+                  <button class="btn btn-primary btn-sm" onclick="Pages.saveReply('${r.id}')">Yanıtla</button>
+                </div>
+              </div>
+            `).join('')}
+          `;
+        } else if (t === 'listings') {
+          body = `
+            <h1 class="section-title" style="margin-bottom:14px;">Maç İlanları Moderasyonu</h1>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Başlık</th><th>İlan Sahibi</th><th>Tarih</th><th>İşlem</th></tr></thead>
+                <tbody>
+                  ${DataStore.data.listings.map(l => `<tr><td>${escapeHtml(l.title)}</td><td>${escapeHtml(l.ownerName)}</td><td class="mono">${l.date} ${l.time}</td><td><button class="btn btn-danger btn-sm" onclick="Pages.deleteListing('${l.id}')">Sil</button></td></tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+        } else if (t === 'users') {
+          body = `
+            <h1 class="section-title" style="margin-bottom:14px;">Kullanıcı Dizini</h1>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Ad</th><th>E-posta</th><th>Rol</th><th>Mahalle</th></tr></thead>
+                <tbody>
+                  ${DataStore.data.users.map(u => `<tr><td>${escapeHtml(u.name)}</td><td>${escapeHtml(u.email)}</td><td><span class="badge badge-neutral">${u.role}</span></td><td>${escapeHtml(u.hood)}</td></tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="admin-layout">
+            <aside class="admin-sidebar">
+              ${[
+                ['overview','Genel Bakış','barChart'],
+                ['calendar','Haftalık Takvim','calendar'],
+                ['bookings','Rezervasyonlar','list'],
+                ['listings','Maç İlanları','users'],
+                ['reviews','Yorum Yönetimi','message'],
+                ['users','Kullanıcılar','user']
+              ].map(([k,lbl,ico]) => `
+                <button class="admin-nav-btn ${t===k?'active':''}" onclick="Pages.adminTab='${k}';Router.render();">${icon(ico, 17)}<span>${lbl}</span></button>
+              `).join('')}
+            </aside>
+            <div class="admin-main">${body}</div>
+          </div>
+        `;
+      },
+      toggleMaint(venueId, pitchId, date, time) {
+        const arr = DataStore.data.maintSlots;
+        const i = arr.findIndex(m => m.venueId===venueId && m.pitchId===pitchId && m.date===date && m.time===time);
+        if (i >= 0) { arr.splice(i, 1); UI.toast('Bakım kilidi kaldırıldı.'); }
+        else { arr.push({ venueId, pitchId, date, time }); UI.toast('Saat bakıma alındı.', 'success'); }
+        DataStore.save();
+        Router.render();
+      },
+      adminSetStatus(id, status) {
+        const b = DataStore.data.bookings.find(x => x.id === id);
+        if (!b) return;
+        b.status = status;
+        DataStore.save();
+        UI.toast('Durum güncellendi.', 'success');
+        Router.render();
+      },
+      saveReply(id) {
+        const r = DataStore.data.reviews.find(x => x.id === id);
+        if (!r) return;
+        r.reply = document.getElementById('rep-' + id).value.trim();
+        DataStore.save();
+        UI.toast('Tesis yanıtı kaydedildi.', 'success');
+      },
+      deleteListing(id) {
+        DataStore.data.listings = DataStore.data.listings.filter(x => x.id !== id);
+        DataStore.save();
+        UI.toast('İlan kaldırıldı.');
+        Router.render();
+      },
+
+      /* YARDIMCI: TESİSİNİ EKLE */
+      addVenue() {
+        return `
+          <div class="container section" style="max-width:680px;">
+            <div class="eyebrow">İŞLETME BAŞVURUSU</div>
+            <h1 class="section-title" style="margin-bottom:8px;">Tesisini SahadaMaç'a Ekle</h1>
+            <p style="color:var(--text-2);margin-bottom:24px;">Süleymanpaşa bölgesindeki halı saha işletmenizin saatlik doluluk tablosunu yayınlamak için başvuru gönderin.</p>
+            <form class="card" style="padding:22px;display:flex;flex-direction:column;gap:14px;" onsubmit="event.preventDefault();UI.toast('Başvurunuz alındı (temsili).','success');this.reset();">
+              <div class="field"><label>Tesis Adı</label><input class="input" required placeholder="Örn. Marmara Halı Saha"></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="field"><label>Mahalle</label><input class="input" required placeholder="Örn. Hürriyet"></div>
+                <div class="field"><label>Saha Sayısı</label><input class="input" type="number" min="1" value="1"></div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="field"><label>Yetkili Adı</label><input class="input" required></div>
+                <div class="field"><label>Telefon</label><input class="input" required placeholder="05XX XXX XX XX"></div>
+              </div>
+              <div class="field"><label>Ek Notlar</label><textarea class="textarea" placeholder="Kapalı/açık saha bilgisi, zemin tipi vb."></textarea></div>
+              <button class="btn btn-primary" type="submit">Başvuru Gönder</button>
+            </form>
+          </div>
+        `;
+      }
+    };
+
+    /* ==========================================================================
+       5. SPA YÖNLENDİRİCİ (ROUTER) & BAŞLATMA
+       ========================================================================== */
+    const Router = {
+      render() {
+        const raw = location.hash.slice(1) || '/';
+        const [path, qs] = raw.split('?');
+        const query = new URLSearchParams(qs || '');
+        const app = document.getElementById('app');
+
+        let activeKey = 'home';
+        if (path === '/' || path === '') { app.innerHTML = Pages.home(); activeKey = 'home'; }
+        else if (path === '/sahalar') { app.innerHTML = Pages.venues(query); activeKey = 'venues'; }
+        else if (path.startsWith('/saha/')) { app.innerHTML = Pages.venueDetail(path.replace('/saha/', ''), query); activeKey = 'venues'; }
+        else if (path === '/mac-panosu') { app.innerHTML = Pages.board(); activeKey = 'board'; }
+        else if (path === '/maclarim') { app.innerHTML = Pages.bookings(query); activeKey = 'bookings'; }
+        else if (path === '/profil') { app.innerHTML = Pages.profile(); activeKey = 'profile'; }
+        else if (path === '/admin') { app.innerHTML = Pages.admin(); activeKey = 'admin'; }
+        else if (path === '/tesis-ekle') { app.innerHTML = Pages.addVenue(); activeKey = 'add-venue'; }
+        else { app.innerHTML = Pages.home(); activeKey = 'home'; }
+
+        document.querySelectorAll('[data-nav]').forEach(el => el.classList.toggle('active', el.dataset.nav === activeKey));
+        document.querySelectorAll('[data-mnav]').forEach(el => el.classList.toggle('active', el.dataset.mnav === activeKey));
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    };
+
+    window.addEventListener('hashchange', () => Router.render());
+    window.addEventListener('click', () => UI.closeDropdowns());
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        UI.openCmdPalette();
+      } else if (e.key === 'Escape') {
+        UI.closeModal();
+        UI.closeDropdowns();
+      } else if (UI._lb && document.getElementById('modalBackdrop').classList.contains('open')) {
+        if (e.key === 'ArrowRight') UI._lbMove(1);
+        if (e.key === 'ArrowLeft') UI._lbMove(-1);
+      }
+    });
+
+    DataStore.init();
+    UI.renderStaticIcons();
+    UI.renderHeader();
+    Router.render();
+  </script>
+</body>
+</html>
